@@ -97,7 +97,7 @@ Checks that ran on the build machine (Windows, Rust 1.101 GNU toolchain, WinRust
   - ByteOn Battery: `Battery(80, false)` + `80%`.
   - Command row: `say ByteOn Stats: CPU 42%…Memory 61%…Battery 80%`.
 - `python scripts/check_mod.py`: **OK**.
-- WinRust `topbar`: `cargo check -p topbar` **passed** with the Dynamic Island patch (7 files, +79 / -15). A unit test `the_open_island_grows_for_the_mods_widgets` is added. The `topbar` test binary could not be compiled on the 4 GB build machine (rustc ran out of memory), so that test has not run yet.
+- WinRust `topbar`: `cargo check -p topbar` **passed** and `cargo test -p topbar island` **passed** with the Dynamic Island patch (7 files, +79 / -15): 21 island tests, including the new `the_open_island_grows_for_the_mods_widgets`. The test build needed one job and test debug info off on the 4 GB build machine.
 
 Not checked:
 

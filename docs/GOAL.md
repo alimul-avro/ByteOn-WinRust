@@ -29,7 +29,7 @@ Ship ByteOn's core system stats — **CPU, memory and battery** — as a **WinRu
 | 4 | Settings the user can edit from the store: `warning_percent`, `battery_low`, `cpu_graph` | Met |
 | 5 | Mod submitted to the WinRust mod store by pull request, with an `index.txt` line | Met — [PR #4361](https://github.com/HuhDept/WinRust/pull/4361) open, moderator review pending |
 | 6 | WinRust companion pull request: the open Dynamic Island shows mod widgets | Met — [PR #4362](https://github.com/HuhDept/WinRust/pull/4362) open, maintainer review pending |
-| 7 | Island patch builds and its unit test is in the pull request (`cargo check -p topbar`, `cargo test -p topbar island`) | Partly — `cargo check -p topbar` passed; the test binary could not be compiled on the 4 GB build machine (rustc ran out of memory), so the new unit test has not been run yet |
+| 7 | Island patch builds and passes its island tests (`cargo check -p topbar`, `cargo test -p topbar island`) | Met — `cargo check -p topbar` passed; `cargo test -p topbar island` passed: 21 tests, including `the_open_island_grows_for_the_mods_widgets` (built with one job and test debug info off on the 4 GB machine) |
 | 8 | Static checks and CI in this repo (`scripts/check_mod.py`) | Met |
 | 9 | Docs: goal, 100 steps, README, changelog | Met |
 | 10 | Release v1.0.0 with the mod file as an asset | Met |

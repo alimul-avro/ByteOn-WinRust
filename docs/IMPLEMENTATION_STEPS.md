@@ -95,7 +95,7 @@ Legend: `[x]` done in this repo or in a pull request; `[ ]` open — it needs a 
 72. [x] Keep button and date hit boxes consistent: `buttons()` uses the real state height, so no extra offset is needed.
 73. [x] Add the unit test `the_open_island_grows_for_the_mods_widgets`.
 74. [x] `cargo check -p topbar` passes with the patch.
-75. [x] `cargo test -p topbar island` passes with the patch.
+75. [ ] `cargo test -p topbar island` passes with the patch — the test is added, but the `topbar` test binary did not compile on the 4 GB build machine (rustc ran out of memory); CI has not run it yet.
 76. [x] No change when no mod has widgets: `mods = false` keeps `EXPANDED_IDLE` exactly.
 77. [ ] WinRust maintainer reviews and merges the Dynamic Island patch.
 78. [ ] Look at the island row live on a desktop with WinRust.

@@ -29,7 +29,7 @@ All pills are drawn widgets (`#{ draw: [...] }`), so WinRust paints them in the 
 3. Click **Install** and confirm. The store shows the mod's description, author and the `system` permission before installing.
 4. Installed mods live in `%APPDATA%\WinRust\mods\`. Open the search card once after installing.
 
-Store status: the mod is submitted in a pull request to `HuhDept/WinRust` (see [`docs/GOAL.md`](docs/GOAL.md) for the link). A WinRust moderator reviews and signs accepted mods. Until then the card shows **Not checked** and can still be installed.
+Store status: the mod is submitted to `HuhDept/WinRust` in [pull request #4361](https://github.com/HuhDept/WinRust/pull/4361). A WinRust moderator reviews and signs accepted mods. Until then the card shows **Not checked** and can still be installed.
 
 ## Install by hand
 
@@ -72,7 +72,7 @@ To show the ByteOn pills in the Dynamic Island too, this project includes a smal
 - Pills are added left to right until the row is full. Without mod widgets the island is exactly as before.
 - File list: `plugins/topbar/src/widgets.rs`, `plugins/topbar/src/widgets/draw.rs`, `plugins/topbar/src/island/layout.rs`, `plugins/topbar/src/island/tick.rs`, `plugins/topbar/src/island/feed.rs`, `plugins/topbar/src/island/draw.rs`.
 
-The patch is submitted in a pull request to `HuhDept/WinRust` (link in [`docs/GOAL.md`](docs/GOAL.md)). Until it is merged, use the built-in island stats line or the taskbar pills.
+The patch is submitted to `HuhDept/WinRust` in [pull request #4362](https://github.com/HuhDept/WinRust/pull/4362). Until it is merged, use the built-in island stats line or the taskbar pills.
 
 ## Repository layout
 
@@ -97,7 +97,7 @@ Checks that ran on the build machine (Windows, Rust 1.101 GNU toolchain, WinRust
   - ByteOn Battery: `Battery(80, false)` + `80%`.
   - Command row: `say ByteOn Stats: CPU 42%…Memory 61%…Battery 80%`.
 - `python scripts/check_mod.py`: **OK**.
-- WinRust `topbar`: `cargo check -p topbar` **passed** with the Dynamic Island patch; island unit tests pass (see `docs/GOAL.md`).
+- WinRust `topbar`: `cargo check -p topbar` **passed** with the Dynamic Island patch (7 files, +79 / -15). A unit test `the_open_island_grows_for_the_mods_widgets` is added. The `topbar` test binary could not be compiled on the 4 GB build machine (rustc ran out of memory), so that test has not run yet.
 
 Not checked:
 

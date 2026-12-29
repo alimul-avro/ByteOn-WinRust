@@ -98,7 +98,9 @@ Checks that ran on the build machine (Windows, Rust 1.101 GNU toolchain, WinRust
   - Command row: `say ByteOn Stats: CPU 42%…Memory 61%…Battery 80%`.
 - `python scripts/check_mod.py`: **OK**.
 - WinRust `topbar`: `cargo check -p topbar` **passed** and `cargo test -p topbar island` **passed** with the Dynamic Island patch: 21 island tests, including the new `the_open_island_grows_for_the_mods_widgets`. The test build needed one job and test debug info off on the 4 GB build machine.
-- Installed on a PC with WinRust v0.9.0: `byteon-stats.rhai` was copied into `%APPDATA%\WinRust\mods`, and the installed `C:\Program Filess-searchs-launcher.exe --check` says **OK: ByteOn Stats** — 3 widgets, 1 command, 1 `on battery`, permission `system`.
+- Installed on a PC with WinRust v0.9.0: `byteon-stats.rhai` was copied into `%APPDATA%\WinRust\mods`, and the installed `C:\Program Files\rs-search\rs-launcher.exe --check` says **OK: ByteOn Stats** — 3 widgets, 1 command, 1 `on battery`, permission `system`.
+s-search
+s-launcher.exe --check` says **OK: ByteOn Stats** — 3 widgets, 1 command, 1 `on battery`, permission `system`.
 
 Not checked:
 

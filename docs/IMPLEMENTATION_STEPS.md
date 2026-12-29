@@ -86,16 +86,16 @@ Legend: `[x]` done in this repo or in a pull request; `[ ]` open — it needs a 
 63. [x] Add `widgets::island_line_width()` and `widgets::island_paint()`.
 64. [x] Refactor `widgets/draw.rs` `pill()` into `pill_colors(..., ink)` so the island can pass its own light text colour.
 65. [x] Thread `ink` through graph, meter, ring, battery and icon painting.
-66. [x] Add `MOD_ROW = 18.0` and a `mods` flag to `island::layout::dims()`.
+66. [x] Add `MOD_ROW` (34.0 px after review) and a `mods` flag to `island::layout::dims()`.
 67. [x] Pass `has_mod_lines()` from `island::tick::step()`.
 68. [x] Pass `has_mod_lines()` from `island::feed::update()` (initial window size).
-69. [x] Draw the mod widget row in `island::draw::render()` in the open, no-player state.
+69. [x] Draw the mod widget row in `island::draw::render()` in the open, no-player state, guarded by `has_controls(h)`.
 70. [x] Draw the row in the island's own colours (`badge = wash(0.1)`, `ink = white`).
 71. [x] Stop adding pills when the row has no room left (minimum 30 logical px).
 72. [x] Keep button and date hit boxes consistent: `buttons()` uses the real state height, so no extra offset is needed.
-73. [x] Add the unit test `the_open_island_grows_for_the_mods_widgets`.
+73. [x] Add the unit test `the_open_island_grows_for_the_mods_widgets`, later expanded to check the row rect against every button.
 74. [x] `cargo check -p topbar` passes with the patch.
-75. [x] `cargo test -p topbar island` passes with the patch: 21 island tests, including `the_open_island_grows_for_the_mods_widgets` (one build job, test debug info off, 4 GB machine).
+75. [x] `cargo test -p topbar island` passes with the patch: 21 island tests, including `the_open_island_grows_for_the_mods_widgets` (one build job, test debug info off, 4 GB machine); re-run and passed after the review fix `1f39da55`.
 76. [x] No change when no mod has widgets: `mods = false` keeps `EXPANDED_IDLE` exactly.
 77. [ ] WinRust maintainer reviews and merges the Dynamic Island patch.
 78. [ ] Look at the island row live on a desktop with WinRust.
@@ -112,7 +112,7 @@ Legend: `[x]` done in this repo or in a pull request; `[ ]` open — it needs a 
 86. [x] Commit in WinRust's style, without AI credit (their contributing rule).
 87. [x] Push the branch to the fork.
 88. [x] Open the pull request to `HuhDept/WinRust` (mod store).
-89. [ ] WinRust CI checks pass on the pull request.
+89. [x] WinRust CI checks pass on the pull request (`build` and `no-claude-credit`; the mod store PR is approved by a moderator).
 90. [ ] A moderator reviews and signs the mod (`verified.txt`), so the store shows **✓ Checked by a moderator**.
 
 ## Phase 8 — Dynamic Island pull request (91–95)
@@ -121,7 +121,7 @@ Legend: `[x]` done in this repo or in a pull request; `[ ]` open — it needs a 
 92. [x] Commit only the `topbar` change (no mod file, no temporary test).
 93. [x] Push the branch to the fork.
 94. [x] Open the second pull request to `HuhDept/WinRust` (Dynamic Island mod widgets).
-95. [ ] WinRust maintainer reviews and merges the island pull request.
+95. [ ] WinRust maintainer reviews (review points fixed in `1f39da55`) and merges the island pull request.
 
 ## Phase 9 — Release and check (96–100)
 

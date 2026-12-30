@@ -11,6 +11,7 @@ This is the WinRust mod edition of [ByteOn-RS](https://github.com/alimul-avro/By
 | Upstream mod store | <https://github.com/HuhDept/WinRust/tree/main/mods> |
 | Goal and status | [`docs/GOAL.md`](docs/GOAL.md) |
 | 100 implementation steps | [`docs/IMPLEMENTATION_STEPS.md`](docs/IMPLEMENTATION_STEPS.md) |
+| Handoff notes for the next agent | [`NEXT_AGENT_README.md`](NEXT_AGENT_README.md) |
 
 ## What it does
 
@@ -81,6 +82,7 @@ mods/byteon-stats.rhai        the WinRust mod
 scripts/check_mod.py          static checks (header, limits, sandbox-safe calls)
 docs/GOAL.md                  goal, success criteria and status
 docs/IMPLEMENTATION_STEPS.md  the 100 implementation steps and their status
+NEXT_AGENT_README.md          handoff notes for the next agent
 .github/workflows/ci.yml      runs scripts/check_mod.py on every push and pull request
 CHANGELOG.md                  release notes
 ```

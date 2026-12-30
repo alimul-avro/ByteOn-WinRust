@@ -97,7 +97,7 @@ Legend: `[x]` done in this repo or in a pull request; `[ ]` open — it needs a 
 74. [x] `cargo check -p topbar` passes with the patch.
 75. [x] `cargo test -p topbar island` passes with the patch: 21 island tests, including `the_open_island_grows_for_the_mods_widgets` (one build job, test debug info off, 4 GB machine); re-run and passed after the review fix `1f39da55`.
 76. [x] No change when no mod has widgets: `mods = false` keeps `EXPANDED_IDLE` exactly.
-77. [ ] WinRust maintainer reviews and merges the Dynamic Island patch.
+77. [x] WinRust maintainer reviews and merges the Dynamic Island patch (merged: `78cceab`, 2026-12-29).
 78. [ ] Look at the island row live on a desktop with WinRust.
 
 ## Phase 7 — WinRust mod store submission (79–90)
@@ -121,12 +121,16 @@ Legend: `[x]` done in this repo or in a pull request; `[ ]` open — it needs a 
 92. [x] Commit only the `topbar` change (no mod file, no temporary test).
 93. [x] Push the branch to the fork.
 94. [x] Open the second pull request to `HuhDept/WinRust` (Dynamic Island mod widgets).
-95. [ ] WinRust maintainer reviews (review points fixed in `1f39da55`) and merges the island pull request.
+95. [x] WinRust maintainer reviews (review points fixed in `1f39da55`) and merges the island pull request (merged: `78cceab`, 2026-12-29; shipped in WinRust v0.9.1).
+
+## Phase 10 — After the merge (101+)
+
+101. [x] The mod store pull request #4361 is merged into `HuhDept/WinRust` (`e3b27e2`, 2026-12-29); `byteon-stats.rhai` is in `mods/index.txt`.
 
 ## Phase 9 — Release and check (96–100)
 
 96. [x] Create release v1.0.0 with `byteon-stats.rhai` attached.
 97. [x] Put the pull request links and the status in `docs/GOAL.md` and `README.md`.
 98. [x] Push the final docs.
-99. [ ] Install the mod from the WinRust store once the store pull request is merged.
+99. [ ] Install the mod from the WinRust store (the mod is published; needs a normal-rights WinRust v0.9.1 session).
 100. [ ] Check the ByteOn pills in the open Dynamic Island on a real desktop once the island pull request is merged.

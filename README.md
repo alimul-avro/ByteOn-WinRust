@@ -29,7 +29,7 @@ All pills are drawn widgets (`#{ draw: [...] }`), so WinRust paints them in the 
 3. Click **Install** and confirm. The store shows the mod's description, author and the `system` permission before installing.
 4. Installed mods live in `%APPDATA%\WinRust\mods\`. Open the search card once after installing.
 
-Store status: the mod is submitted to `HuhDept/WinRust` in [pull request #4361](https://github.com/HuhDept/WinRust/pull/4361). A WinRust moderator reviews and signs accepted mods. Until then the card shows **Not checked** and can still be installed.
+Store status: **ByteOn Stats** is published in the WinRust mod store ([pull request #4361](https://github.com/HuhDept/WinRust/pull/4361) merged on 2026-12-29, `byteon-stats.rhai` in `mods/index.txt`). It is not signed by a moderator yet (`verified.txt`), so the store card shows **Not checked**. The mod can still be installed.
 
 ## Install by hand
 
@@ -72,7 +72,7 @@ To show the ByteOn pills in the Dynamic Island too, this project includes a smal
 - Pills are added left to right until the row is full. Without mod widgets the island is exactly as before.
 - File list: `plugins/topbar/src/widgets.rs`, `plugins/topbar/src/widgets/draw.rs`, `plugins/topbar/src/island/layout.rs`, `plugins/topbar/src/island/tick.rs`, `plugins/topbar/src/island/feed.rs`, `plugins/topbar/src/island/draw.rs`.
 
-The patch is submitted to `HuhDept/WinRust` in [pull request #4362](https://github.com/HuhDept/WinRust/pull/4362). Until it is merged, use the built-in island stats line or the taskbar pills.
+The patch is merged into `HuhDept/WinRust` ([pull request #4362](https://github.com/HuhDept/WinRust/pull/4362), merged 2026-12-29) and ships in **WinRust v0.9.1**. Update WinRust to v0.9.1 or later to see the mod pills in the island.
 
 ## Repository layout
 
@@ -99,13 +99,10 @@ Checks that ran on the build machine (Windows, Rust 1.101 GNU toolchain, WinRust
 - `python scripts/check_mod.py`: **OK**.
 - WinRust `topbar`: `cargo check -p topbar` **passed** and `cargo test -p topbar island` **passed** with the Dynamic Island patch: 21 island tests, including the new `the_open_island_grows_for_the_mods_widgets`. The test build needed one job and test debug info off on the 4 GB build machine.
 - Installed on a PC with WinRust v0.9.0: `byteon-stats.rhai` was copied into `%APPDATA%\WinRust\mods`, and the installed `C:\Program Files\rs-search\rs-launcher.exe --check` says **OK: ByteOn Stats** — 3 widgets, 1 command, 1 `on battery`, permission `system`.
-s-search
-s-launcher.exe --check` says **OK: ByteOn Stats** — 3 widgets, 1 command, 1 `on battery`, permission `system`.
 
 Not checked:
 
-- The bar pills were not seen on screen on that PC. WinRust (`rs-launcher`, `topbar`, `rust-explorer`) runs elevated there, and WinRust skips all mods in an elevated launcher by design (`proc::elevated()` check in `load_mods`), so the mod did not load. The Remote Desktop screen was disconnected as well, so no screenshot was possible. Run WinRust with normal rights to see the pills.
-- The Dynamic Island row was not seen on a real desktop and the island patch is not merged.
+- The bar pills were not seen on screen on that PC. WinRust (`rs-launcher`, `topbar`, `rust-explorer`) runs elevated there, and WinRust skips all mods in an elevated launcher by design (`proc::elevated()` check in `load_mods`), so the mod did not load. The Remote Desktop screen was disconnected as well, so no screenshot was possible. Run WinRust v0.9.1 with normal rights to see the pills and the island row.
 - The low battery warning and the `battery() = -1` (no battery) path were not run against real hardware.
 
 ## License

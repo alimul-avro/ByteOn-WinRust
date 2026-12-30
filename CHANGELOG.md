@@ -1,5 +1,11 @@
 # Changelog
 
+## Published in WinRust v0.9.1 — 2026-12-29
+
+- The mod store pull request [HuhDept/WinRust#4361](https://github.com/HuhDept/WinRust/pull/4361) is merged. **ByteOn Stats** is in the WinRust mod store (`mods/index.txt`).
+- The Dynamic Island pull request [HuhDept/WinRust#4362](https://github.com/HuhDept/WinRust/pull/4362) is merged and ships in **WinRust v0.9.1**: mod widgets show in the open Dynamic Island.
+- Moderator signing is still open, so the store card shows **Not checked**.
+
 ## v1.0.0 — 2026-12-28
 
 First release of ByteOn-WinRust.

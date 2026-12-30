@@ -1,102 +1,172 @@
-# ByteOn-WinRust
+<h1 align="center">⚡ ByteOn-WinRust</h1>
 
-Customizable coloured **CPU, RAM, GPU, VRAM, internet speed, and battery** stats as a **WinRust mod** — on the **taskbar**, the **expanded Dynamic Island**, and the **minimized Dynamic Island**.
+<p align="center">
+  <strong>Customizable coloured hardware telemetry for the WinRust taskbar and Dynamic Island</strong><br />
+  8 live hardware pills (CPU, RAM, GPU, VRAM, Motherboard, System, Net &amp; Battery) · Temps &amp; Watts · 29 RGB palettes · Native Win32 Mod Settings
+</p>
 
-This is the WinRust mod edition of [ByteOn-RS](https://github.com/alimul-avro/ByteOn-RS). Everything is lightweight, off-thread sampled, and customizable through WinRust's native Mod Settings interface or `byteon-stats.ini`.
+<p align="center">
+  <a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest">
+    <img src="https://img.shields.io/github/v/release/alimul-avro/ByteOn-WinRust?style=for-the-badge&amp;color=0ea5e9" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/HuhDept/WinRust/pull/4361">
+    <img src="https://img.shields.io/badge/WinRust%20Mod%20Store-Merged%20%234361-10b981?style=for-the-badge" alt="WinRust Mod Store Merged" />
+  </a>
+  <a href="https://github.com/alimul-avro/ByteOn-WinRust/actions/workflows/ci.yml">
+    <img src="https://github.com/alimul-avro/ByteOn-WinRust/actions/workflows/ci.yml/badge.svg?style=for-the-badge" alt="CI Status" />
+  </a>
+  <img src="https://img.shields.io/badge/Widgets-8%20Hardware%20Pills-818cf8?style=for-the-badge" alt="8 Hardware Pills" />
+  <img src="https://img.shields.io/badge/Palettes-29%20Themes-f59e0b?style=for-the-badge" alt="29 Color Palettes" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-1e293b?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
 
-| | |
+---
+
+This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avro/ByteOn-RS) and [ByteOn](https://github.com/alimul-avro/ByteOn). Everything is lightweight, off-thread sampled, sandboxed in Rhai (`permissions: system`), and customizable through WinRust's native **ByteOnStats-Settings** dialog or `byteon-stats.ini` — with zero background daemon overhead.
+
+> **Requirements:** Windows 10/11 running **WinRust v0.9.1+** (Dynamic Island mod widget support merged upstream in [HuhDept/WinRust#4362](https://github.com/HuhDept/WinRust/pull/4362)).
+
+| Resource | Link |
 | --- | --- |
-| Mod file | [`mods/byteon-stats.rhai`](mods/byteon-stats.rhai) |
-| WinRust mod guide | <https://github.com/HuhDept/WinRust/blob/main/mods/README.md> |
-| Upstream mod store | <https://github.com/HuhDept/WinRust/tree/main/mods> |
-| Goal and status | [`docs/GOAL.md`](docs/GOAL.md) |
-| 100 implementation steps (v1.0) | [`docs/IMPLEMENTATION_STEPS.md`](docs/IMPLEMENTATION_STEPS.md) |
-| 100-improvement roadmap (v1.x) | [`docs/IMPROVEMENT_PLAN_100.md`](docs/IMPROVEMENT_PLAN_100.md) |
-| Next 100 improvements (v2.0+) | [`docs/IMPROVEMENT_PLAN_NEXT_100.md`](docs/IMPROVEMENT_PLAN_NEXT_100.md) |
-| Handoff notes | [`NEXT_AGENT_README.md`](NEXT_AGENT_README.md) |
+| Mod source (`v2.0+`) | [`mods/byteon-stats.rhai`](mods/byteon-stats.rhai) |
+| Ready-to-use presets | [`presets/gamer.ini`](presets/gamer.ini) · [`presets/laptop.ini`](presets/laptop.ini) · [`presets/minimal.ini`](presets/minimal.ini) |
+| Install / uninstall helpers | [`scripts/install.ps1`](scripts/install.ps1) · [`scripts/uninstall.ps1`](scripts/uninstall.ps1) |
+| Interactive palette gallery | [`docs/palette-preview.html`](docs/palette-preview.html) · [`docs/palettes.svg`](docs/palettes.svg) |
+| Troubleshooting &amp; security | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) · [`docs/SECURITY.md`](docs/SECURITY.md) · [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+| Goal, roadmaps &amp; handoff | [`docs/GOAL.md`](docs/GOAL.md) · [`docs/IMPROVEMENT_PLAN_100.md`](docs/IMPROVEMENT_PLAN_100.md) · [`docs/IMPROVEMENT_PLAN_NEXT_100.md`](docs/IMPROVEMENT_PLAN_NEXT_100.md) · [`NEXT_AGENT_README.md`](NEXT_AGENT_README.md) |
+| Upstream WinRust mod store | [HuhDept/WinRust/mods](https://github.com/HuhDept/WinRust/tree/main/mods) ([Mod guide](https://github.com/HuhDept/WinRust/blob/main/mods/README.md)) |
 
-## What it does (v2.0)
+---
 
-- **6 selectable hardware pills** (individually toggleable; disabled stats do zero sensor polling):
-  - **ByteOn CPU**: live 12-sample history graph (or ring/meter/text) + `%` + `!` warning.
+## ✨ What it does (v2.0+)
+
+- **8 selectable hardware pills** (individually toggleable; disabled pills do zero sensor polling):
+  - **ByteOn CPU**: live 12-sample history graph (or ring/meter/text) + `%` + optional temperature (`°C`/`°F`), power (`W`), trend arrow (`↗`/`→`/`↘`), and `!` warning.
   - **ByteOn RAM**: ring gauge (or graph/meter/text) + `%` + `!` warning.
-  - **ByteOn GPU**: live 12-sample GPU graph (or ring/meter/text) + `%` + `!` warning.
-  - **ByteOn VRAM**: ring gauge (or graph/meter/text) + `%` + `!` warning.
-  - **ByteOn Net**: live internet download/upload speed (`↓` / `↑`) in `auto`, `MB/s`, `Mb/s`, or `KB/s`.
+  - **ByteOn GPU**: live 12-sample GPU graph (or ring/meter/text) + `%` + optional temperature, power (`W`), idle auto-hide (`gpu_idle_hide`), and `!` warning.
+  - **ByteOn VRAM**: ring gauge (or graph/meter/text) + `%` + independent `vram_warn_percent` threshold.
+  - **ByteOn Motherboard**: motherboard telemetry pill with optional temperature (`show_mobo_temp`) and power (`show_mobo_power`).
+  - **ByteOn System**: whole-system telemetry pill with optional aggregate temperature (`show_sys_temp`) and total power (`show_sys_power`).
+  - **ByteOn Net**: live internet download/upload speed (`↓` / `↑`) in `auto`, `MB/s`, `Mb/s`, or `KB/s`, optional download graph (`net_graph`), idle auto-hide (`net_hide_idle`), and peak speed alert (`net_peak_alert_mbps`).
   - **ByteOn Battery**: battery gauge with charging bolt + `%` + `LOW` mark; hides automatically on desktops without a battery.
-- **Dynamic usage-based colours & custom palettes**:
-  - Shapes and labels automatically shift colour with live usage (e.g. green → yellow → orange → red for load; reversed for battery; speed-scaled for internet traffic).
-  - 7 built-in palettes selectable in settings: `traffic`, `cyber`, `ocean`, `pastel`, `sunset`, `mono` (theme monochrome), and `custom` (6 custom `#RRGGBB` hex slots).
-- **Taskbar + Dynamic Island (minimized & expanded) + Show/Hide controls**:
-  - Choose `view_mode` (`compact`, `icons`, or `full`) to keep taskbar pills tight and uncluttered.
-  - Independently toggle **Show on Taskbar**, **Show in Dynamic Island (idle)**, and **Show in Dynamic Island (expanded)** right inside Mod Settings (or WinRust Settings).
+- **Dynamic usage-based colours &amp; 29 palettes**:
+  - Shapes and labels shift smoothly (`color_smooth`) with live usage (green → yellow → orange → red for load; reversed for battery; speed-scaled for network traffic).
+  - **29 palettes** built in: `traffic`, `cyber`, `ocean`, `pastel`, `sunset`, `nord`, `dracula`, `catppuccin`, `solarized`, `high_contrast`, `heat`, `colorblind`, `emerald`, `crimson`, `gruvbox`, `tokyo_night`, `rose_pine`, `monokai`, `one_dark`, `everforest`, `aura`, `synthwave`, `kanagawa`, `nightfox`, `ayu`, `horizon`, `material`, `mono`, and `custom` (6 hex slots + `custom_palette_csv`), plus per-stat fixed tint overrides (`cpu_tint`, `ram_tint`, `gpu_tint`, `vram_tint`).
+- **Taskbar + Dynamic Island (minimized &amp; expanded) + Per-Widget Placement**:
+  - Choose `view_mode` (`compact`, `icons`, or `full`) and route each of the 8 pills independently via `*_place` (`all`, `bar`, `mini`, `open`, `bar+mini`, `bar+open`, `island`).
+  - Toggle **Show on Taskbar**, **Show in Dynamic Island (idle)**, and **Show in Dynamic Island (expanded)** right inside Mod Settings.
 - **Lightweight native Mod Settings interface**:
-  - Right-click the WinRust taskbar and pick **ByteOnStats-Settings** (or click the gear icon on **ByteOn Stats** in the WinRust Mod Store) to open the native Win32 settings dialog: placement toggles, global UI font, separate taskbar & Dynamic Island font sizes, stat switches, compact view mode, palette preview dots, style/unit cyclers, numeric steppers, hex colour swatches, **Save & Apply** with instant live reload, **Open INI**, and a direct **GitHub** link (`github.com/alimul-avro/ByteOn-WinRust`).
-- **Search card integration**:
-  - Command `ByteOn: stats`: shows all 6 live readings, in-memory session peaks, active palette, and thresholds.
-  - Scoped `search q` (`byteon` or `stats`): returns a one-click copyable summary row and a quick link to Windows Power & battery settings.
-- **Smart low battery warning** (`on battery`): notifies once while discharging below `battery_low`, with 2% hysteresis to prevent jitter spam and automatic reset while charging.
+  - Right-click the WinRust taskbar and pick **ByteOnStats-Settings** (or click the gear icon on **ByteOn Stats** in the WinRust Mod Store) to open the native Win32 dialog: placement toggles, global UI font, separate taskbar &amp; Dynamic Island font sizes, stat switches, palette preview dots, style/unit cyclers, numeric steppers, hex colour swatches, **Save &amp; Apply** with instant live reload, **Open INI**, and a direct **GitHub** link.
+- **5 Search commands + scoped search**:
+  - `ByteOn: stats` — live snapshot of all sensors, session peaks, active palette, and thresholds.
+  - `ByteOn: copy markdown` — copies a formatted Markdown telemetry report to the clipboard.
+  - `ByteOn: presets` — quick access to bundled preset profiles (`gamer`, `laptop`, `minimal`).
+  - `ByteOn: reset net` / `ByteOn: reset peaks` — resets in-memory session network totals or peak highs.
+  - Scoped `search q` (`byteon` or `stats`) — returns a one-click copyable summary row and a quick link to Windows Power &amp; battery settings.
+- **Smart alerts &amp; laptop Eco mode**:
+  - Low (`battery_low`) and critical (`battery_critical`) battery alerts with 2% hysteresis to prevent jitter spam, plus optional `charge_limit_alert` and `eco_on_battery` mode.
+  - Sustained high-load alerts (`sustained_warn_sec`), high temperature (`temp_warn_c`), and high power (`power_warn_w`) warnings.
 
-## Color Palettes (29 total)
+---
+
+## 🎨 Color Palettes (29 total)
 
 ![ByteOn Stats Color Palettes](docs/palettes.svg)
 
-## Comparison
+---
+
+## 🚀 Quick Install &amp; Presets
+
+### Option 1 — WinRust Mod Store (recommended)
+
+Open WinRust search (`Alt+Space`), type `mods`, search for **ByteOn Stats**, and click **Install**.
+
+### Option 2 — Local PowerShell install
+
+```powershell
+# Install mods/byteon-stats.rhai into %APPDATA%\WinRust\mods
+.\scripts\install.ps1
+
+# Optional: apply a preset (gamer, laptop, or minimal)
+Copy-Item .\presets\gamer.ini "$env:APPDATA\WinRust\mods\settings\byteon-stats.ini"
+
+# Uninstall cleanly
+.\scripts\uninstall.ps1
+```
+
+| Preset | Designed for |
+| --- | --- |
+| [`presets/gamer.ini`](presets/gamer.ini) | CPU/GPU/VRAM load, temps, watts &amp; high-contrast live graphs |
+| [`presets/laptop.ini`](presets/laptop.ini) | Compact battery-aware telemetry with Eco mode &amp; charge/low alerts |
+| [`presets/minimal.ini`](presets/minimal.ini) | Ultra-clean taskbar icons with minimal width |
+
+---
+
+## 📊 Comparison
 
 | Feature | ByteOn-WinRust | ByteOn-RS | WinRust built-in |
 | --- | --- | --- | --- |
-| Taskbar & Dynamic Island (idle + open) | Yes | No | Partial |
+| Taskbar &amp; Dynamic Island (idle + open) | Yes | No | Partial |
 | Dynamic RGB gradient colors (29 palettes) | Yes | Yes | No |
-| Native `ByteOnStats Settings` GUI | Yes | Separate app | Basic |
-| CPU / RAM / GPU / VRAM / Net / Battery | Yes | Yes | No net colors |
+| Native `ByteOnStats-Settings` GUI | Yes | Separate app | Basic |
+| 8 pills (CPU/RAM/GPU/VRAM/Mobo/Sys/Net/Bat) + °C/W | Yes | Yes | Partial |
+| 5 search commands &amp; INI presets | Yes | No | No |
 | Zero background process overhead | Yes (Rhai mod) | Standalone | Yes |
 
-## Settings
+---
 
-Open the WinRust Mod Store (`mods` in Alt+Space) and click the gear icon on **ByteOn Stats**, or edit `%APPDATA%\WinRust\mods\settings\byteon-stats.ini`:
+## ⚙️ Settings Reference
 
-| Key | Default | Options / Meaning |
+Open the WinRust Mod Store (`mods` in `Alt+Space`) and click the gear icon on **ByteOn Stats**, or edit `%APPDATA%\WinRust\mods\settings\byteon-stats.ini`:
+
+| Group | Key(s) | Default / Options |
 | --- | --- | --- |
-| `Show on Taskbar` / `Dynamic Island (idle)` / `Dynamic Island (expanded)` | `On` | Independent visibility switches at the top of the native Mod Settings dialog (`topbar` bar/island options). |
-| `Global UI font` | `Default` | Native Windows font picker (`%ProgramData%\WinRust\ui-font.txt`); right-click resets to Default across taskbar, Dynamic Island, and WinRust UI. |
-| `Taskbar font size (%)` / `Dynamic Island font size (%)` | `100` | Independent text scale (`70–180%`) for Taskbar (`topbar-font-percent.txt`) and Dynamic Island (`topbar-island-font-percent.txt`). |
-| `show_cpu` / `show_ram` / `show_gpu` / `show_vram` / `show_net` / `show_battery` | `true` | Toggle each pill on or off independently. |
-| `view_mode` | `compact` | `compact` (tiny badge + `%`), `icons` (ultra-tight icon + `%`), `full` (graph/ring/meter + full label). |
-| `compact_labels` | `true` | Short labels (`C 42%`, `R 54%`, `G 18%`, `V 32%`) ideal for compact taskbar & minimized Dynamic Island. |
-| `palette` | `traffic` | `traffic`, `cyber`, `ocean`, `pastel`, `sunset`, `mono`, `custom`. |
-| `cpu_style` / `ram_style` / `gpu_style` / `vram_style` | `graph` / `ring` | `graph`, `meter`, `ring`, `text`. |
-| `battery_style` | `battery` | `battery`, `ring`, `meter`, `text`. |
-| `net_unit` | `auto` | `auto`, `MB/s`, `Mb/s`, `KB/s`. |
-| `low_threshold` / `mid_threshold` / `warning_percent` | `50` / `75` / `85` | Colour transition and `!` warning thresholds (`0–100`). |
-| `battery_low` / `battery_alert` | `15` / `true` | Low battery threshold (`0–100`) and popup toggle. |
-| `net_high_mbps` | `50` | Speed (`Mb/s`) treated as high traffic for colour shifting. |
-| `color_low` / `color_mid` / `color_high` / `color_crit` / `color_net` / `color_charge` | hex | Custom `#RRGGBB` colours used when `palette = custom`. |
+| **Visibility &amp; Fonts** | `Show on Taskbar`, `Dynamic Island (idle/expanded)`, `Global UI font`, `Taskbar / Island font size (%)` | Independent WinRust topbar switches, font picker (`ui-font.txt`), `70–180%` font scaling |
+| **Hardware Pills** | `show_cpu`, `show_ram`, `show_gpu`, `show_vram`, `show_mobo`, `show_sys`, `show_net`, `show_battery` | Toggle each pill independently (disabled pills do zero polling) |
+| **Temps &amp; Power** | `show_{cpu,gpu,mobo,sys}_{temp,power}`, `temp_unit` (`C`/`F`) | Inline temperature and wattage telemetry |
+| **Surface Routing** | `{cpu,ram,gpu,vram,mobo,sys,net,battery}_place` | `all`, `bar`, `mini`, `open`, `bar+mini`, `bar+open`, `island` |
+| **Layout &amp; Styles** | `view_mode` (`compact`/`icons`/`full`), `compact_labels`, `{cpu,ram,gpu,vram}_style`, `battery_style`, `trend_window` | `graph`, `meter`, `ring`, `battery`, `text`; trend arrows (`2–6`) |
+| **Palettes &amp; Tints** | `palette` (29 themes), `color_smooth`, `custom_palette_csv`, `color_{low,mid,high,crit,net,charge}`, `{cpu,ram,gpu,vram}_tint` | Smooth RGB interpolation or per-stat fixed `#RRGGBB` overrides |
+| **Network** | `net_unit` (`auto`/`MB/s`/`Mb/s`/`KB/s`), `net_min_unit`, `net_hide_idle`, `net_show_zero`, `net_graph`, `net_high_mbps` | Full network speed formatting, graph &amp; idle hiding |
+| **Alerts &amp; Eco** | `low_threshold`, `mid_threshold`, `warning_percent`, `gpu_warn_percent`, `vram_warn_percent`, `sustained_warn_sec`, `temp_warn_c`, `power_warn_w`, `battery_low`, `battery_critical`, `charge_limit_alert`, `battery_alert`, `net_peak_alert_mbps`, `eco_on_battery`, `gpu_idle_hide` | Configurable thresholds, hysteresis alerts &amp; battery eco mode |
 
-## Companion WinRust changes (v2.0 PR)
+---
+
+## 🔧 Companion WinRust Changes (v2.0 PR)
 
 To bring GPU, VRAM, internet speed, dynamic per-part colours, minimized Dynamic Island mod pills, and the native Mod Settings UI to every WinRust mod:
 
-- `common/src/mods/parts.rs` & `common/src/mods.rs`: backward-compatible `Styled` part colours (`cRRGGBB...` wire prefix + `parse_color`).
-- `plugins/rust-search/src/script/{host,engine,widget}.rs` & `script_host.rs`: off-thread cached `gpu()`, `vram()`, `net_down()`, `net_up()`, `charging()` under `permissions: system`, plus per-part and pill-level `color` support.
-- `plugins/rust-search/src/mod_settings_win.rs` & `store_win/wnd.rs`: lightweight native Win32 Mod Settings dialog parsing `// @setting` metadata + `.ini` values with instant `Save & Apply`.
+- `common/src/mods/parts.rs` &amp; `common/src/mods.rs`: backward-compatible `Styled` part colours (`cRRGGBB...` wire prefix + `parse_color`).
+- `plugins/rust-search/src/script/{host,engine,widget}.rs` &amp; `script_host.rs`: off-thread cached `gpu()`, `vram()`, `net_down()`, `net_up()`, `charging()` under `permissions: system`, plus per-part and pill-level `color` support.
+- `plugins/rust-search/src/mod_settings_win.rs` &amp; `store_win/wnd.rs`: lightweight native Win32 Mod Settings dialog parsing `// @setting` metadata + `.ini` values with instant `Save & Apply`.
 - `plugins/topbar/src/widgets.rs`, `widgets/draw.rs`, `bar_state.rs`, `settings/{rows_extra,reset}.rs`, `island/{mod,layout,tick,feed,draw}.rs`: coloured drawn widget rendering + minimized (`Compact`) Dynamic Island mod widget display + "Show mod widgets in minimized island" toggle.
 
-## Repository layout
+---
+
+## 📁 Repository Layout
 
 ```text
-mods/byteon-stats.rhai            the WinRust mod (v2.0)
-scripts/check_mod.py              static checks (header, permissions, limits, sandbox-safe calls)
-scripts/test_check_mod.py         unit tests for scripts/check_mod.py
-scripts/check_live.ps1            local Windows smoke-check helper
-docs/GOAL.md                      v2.0 goal, success criteria and status
-docs/IMPLEMENTATION_STEPS.md      v1.0 implementation steps (1–105)
-docs/IMPROVEMENT_PLAN_100.md      v1.x 100-improvement roadmap
-docs/IMPROVEMENT_PLAN_NEXT_100.md v2.0+ next 100-improvement roadmap
-NEXT_AGENT_README.md              handoff notes
-.github/workflows/ci.yml          runs check_mod.py and unit tests on push and pull request
-CHANGELOG.md                      release notes
+mods/byteon-stats.rhai              the WinRust mod (v2.0+, 8 pills, 29 palettes)
+presets/{gamer,laptop,minimal}.ini  ready-to-use configuration presets
+scripts/install.ps1                 install mod into %APPDATA%\WinRust\mods
+scripts/uninstall.ps1               clean mod removal helper
+scripts/check_mod.py                static checks (header, permissions, limits, sandbox-safe calls)
+scripts/test_check_mod.py           unit tests for scripts/check_mod.py (16 tests)
+scripts/check_links.py              verifies all relative Markdown links resolve
+scripts/check_repo_hygiene.py       verifies LF line endings and no UTF-8 BOM
+scripts/check_live.ps1              local Windows smoke-check helper
+scripts/generate_palette_card.py    generates docs/palettes.svg
+docs/palettes.svg                   29-palette visual swatch card
+docs/palette-preview.html           interactive browser palette previewer
+docs/{TROUBLESHOOTING,SECURITY,CONTRIBUTING}.md
+docs/GOAL.md                        v2.0 goal, success criteria and status
+docs/IMPROVEMENT_PLAN_*.md          phased 100-improvement roadmaps
+.github/workflows/{ci,release}.yml  CI checks and automated release workflow
+CHANGELOG.md                        release notes
 ```
 
-## License
+## 📄 License
 
 MIT. See [LICENSE](LICENSE). The mod file is contributed to WinRust under its MIT OR Apache-2.0 license.

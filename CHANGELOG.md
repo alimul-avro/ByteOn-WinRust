@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased (v2.0.0) — 2026-12-30
+
+### Added
+
+- **GPU, VRAM, Internet Speed & Charging** in `mods/byteon-stats.rhai` (powered by new cached off-thread `gpu()`, `vram()`, `net_down()`, `net_up()`, `charging()` APIs under `permissions: system`).
+- **Dynamic usage-based colours & 7 palettes** (`traffic`, `cyber`, `ocean`, `pastel`, `sunset`, `mono`, `custom`) plus 6 custom `#RRGGBB` hex slots and configurable `low_threshold` / `mid_threshold` / `warning_percent` / `net_high_mbps`.
+- **Full per-stat customization**: `show_cpu`, `show_ram`, `show_gpu`, `show_vram`, `show_net`, `show_battery`, `view_mode` (`compact`, `icons`, `full`), `compact_labels`, per-stat visual styles (`graph`, `meter`, `ring`, `battery`, `text`), `net_unit` (`auto`, `MB/s`, `Mb/s`, `KB/s`), and `// @setting` metadata for WinRust's native Mod Settings GUI.
+- **Scoped `search q` block** (`byteon` / `stats`) with copyable live stat summary and `ms-settings:powersleep` shortcut.
+- **Companion WinRust enhancements**: backward-compatible standalone `cRRGGBB` / `c-` colour tokens in `winrust-common::mods::parts` & `topbar/widgets/draw.rs`, minimized & expanded Dynamic Island + taskbar visibility controls (`Opt::NoBarModWidgets`, `Opt::NoIslandModCompact`, `Opt::NoIslandModExpanded`), **Global UI font** picker (`ui-font.txt`) + separate **Taskbar font size** (`Opt::FontPct`) and **Dynamic Island font size** (`Opt::IslandFontPct`) controls, taskbar right-click **Mod settings** menu entry, instant live `Save & Apply` reload on `.ini` changes, and lightweight native Win32 Mod Settings dialog (`mod_settings_win.rs`).
+- Added `scripts/check_live.ps1`, `scripts/install_winrust_dev.ps1`, and expanded `scripts/test_check_mod.py` to 14 unit tests.
+
+## v1.1.0 (local hardening) — 2026-12-30
+
+### Changed
+
+- `mods/byteon-stats.rhai`:
+  - Added `safe_pct` and `safe_bool` helpers so malformed `byteon-stats.ini` values fall back to defaults cleanly and percentages are clamped to `0–100`.
+  - Added 2% hysteresis (`low_reset`) and negative-level guard to `on battery(level)` to avoid jitter spam around `battery_low`.
+  - Tracked in-memory `peak_cpu` and `peak_ram` session highs and included active thresholds in `ByteOn: stats`.
+- `scripts/check_mod.py`:
+  - Fixed inverted `check_text_budget` logic and added combined draw-list text budget checks.
+  - Added string- and interpolation-aware comment/brace masking, permission-to-call/event enforcement, automatic user `fn` discovery, duplicate name detection, graph variable length checks, `at`/`expand`/`search` checks, and SHA-256 summary output.
+  - Added CLI arguments (`[path]`, `--any-author`, `--allow-net`).
+- Added `scripts/test_check_mod.py` (11 unit tests) and wired it into `.github/workflows/ci.yml`.
+- Added [`docs/IMPROVEMENT_PLAN_100.md`](docs/IMPROVEMENT_PLAN_100.md) (100-item roadmap) and updated docs with verified WinRust v0.9.1 live runtime evidence (`widgets.txt` active, `byteon-stats.log` 0 bytes).
+
 ## Published in WinRust v0.9.1 — 2026-12-29
 
 - The mod store pull request [HuhDept/WinRust#4361](https://github.com/HuhDept/WinRust/pull/4361) is merged. **ByteOn Stats** is in the WinRust mod store (`mods/index.txt`).

@@ -126,6 +126,10 @@ Legend: `[x]` done in this repo or in a pull request; `[ ]` open — it needs a 
 ## Phase 10 — After the merge (101+)
 
 101. [x] The mod store pull request #4361 is merged into `HuhDept/WinRust` (`e3b27e2`, 2026-12-29); `byteon-stats.rhai` is in `mods/index.txt`.
+102. [x] Confirmed WinRust v0.9.1 is installed and running `byteon-stats.rhai` live on this PC (`%LOCALAPPDATA%\WinRust\widgets.txt` updates every 2 s, `CPU 93%!` triggered live, `byteon-stats.log` is 0 bytes).
+103. [x] Hardened `mods/byteon-stats.rhai` (v1.1): `safe_pct`/`safe_bool`, 2% `on battery` hysteresis, negative-level guard, in-memory `peak_cpu`/`peak_ram`, thresholds in `ByteOn: stats`.
+104. [x] Fixed and expanded `scripts/check_mod.py` (fixed text-budget bug, string-aware masking, permission enforcement, auto user-fn discovery, SHA-256) and added `scripts/test_check_mod.py` (11 unit tests) to CI.
+105. [x] Authored 100-improvement roadmap in `docs/IMPROVEMENT_PLAN_100.md`.
 
 ## Phase 9 — Release and check (96–100)
 

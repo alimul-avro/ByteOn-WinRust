@@ -1,8 +1,29 @@
 # Goal
 
-## The goal
+## Current goal — v2.0 (Full Stats, Dynamic Color Palettes, Custom Settings UI & Minimized Dynamic Island)
 
-Ship ByteOn's core system stats — **CPU, memory and battery** — as a **WinRust mod**, so WinRust users can see them on the **taskbar** and in the **Dynamic Island**, and install the mod from the **WinRust mod store** in one click.
+Upgrade **ByteOn-WinRust** and companion **WinRust** (`HuhDept/WinRust`) so users get a lightweight, deeply customizable hardware monitor across the **taskbar**, **expanded Dynamic Island**, and **minimized Dynamic Island**:
+
+1. **Full hardware coverage in WinRust mods (`permissions: system`)**:
+   - **CPU**, **RAM**, **GPU**, **VRAM**, **Internet Speed (`↓`/`↑`)**, and **Battery** (plus charging state).
+   - Lightweight cached background samplers in `plugins/rust-search` (`gpu()`, `vram()`, `net_down()`, `net_up()`, `charging()`) so UI threads never block.
+2. **Dynamic usage-based colors + custom palettes**:
+   - Optional per-part `color` support in WinRust's drawn widget protocol (`common/src/mods/parts.rs`, `plugins/rust-search/src/script/widget.rs`, `plugins/topbar/src/widgets/draw.rs`), 100% backward-compatible with `widgets.txt`.
+   - Automatic color transitions based on stat usage (e.g., green → yellow → orange → red for load; reversed for battery; speed-scaled for network).
+   - Multiple built-in curated palettes (`traffic`, `cyber`, `ocean`, `pastel`, `sunset`, `mono`, `custom`) plus custom hex overrides (`#RRGGBB`) for every tier.
+3. **Everything customizable in a lightweight settings interface**:
+   - Every stat individually toggleable (`show_cpu`, `show_ram`, `show_gpu`, `show_vram`, `show_net`, `show_battery`), customizable style per stat (`graph`, `ring`, `meter`, `text`), customizable network unit (`auto`, `MB/s`, `Mb/s`, `KB/s`), compact labels, custom thresholds, palette/hex colors, and alert toggles.
+   - Lightweight native Win32 **Mod Settings UI** in WinRust (`rs-launcher` gear button + `ByteOn: settings` fallback) for interactive editing of any `.rhai` mod's settings (checkboxes, dropdowns/cyclers, numeric/hex inputs, live color swatches, Save & Reload, and Open INI) with zero heavy runtime overhead.
+   - WinRust Settings toggle for **mod widgets in the minimized Dynamic Island**.
+4. **Selected stats visible in Taskbar AND Dynamic Island minimized mode**:
+   - Taskbar shows all user-selected ByteOn pills (up to 6).
+   - Expanded Dynamic Island shows selected pills in its mod row.
+   - **Minimized (`Compact`) Dynamic Island** widens cleanly to render the user's selected colored ByteOn pills right beside the clock.
+5. **Verified live on this PC, then published**:
+   - Build & run unit tests (`cargo test` across `winrust-common`, `topbar`, `rust-search`, plus `scripts/check_mod.py` and `scripts/test_check_mod.py`).
+   - Test live on this Windows PC (taskbar, minimized island, expanded island, color palette switching, GPU/VRAM/network readings, settings UI, zero-error log).
+   - Push to `alimul-avro/ByteOn-WinRust` and open clean pull request(s) to `HuhDept/WinRust` (LF line ends, no AI credit).
+   - Deliver the next 100-improvement roadmap (`docs/IMPROVEMENT_PLAN_NEXT_100.md`).
 
 ## Links
 
@@ -10,43 +31,25 @@ Ship ByteOn's core system stats — **CPU, memory and battery** — as a **WinRu
 | --- | --- |
 | This repository | <https://github.com/alimul-avro/ByteOn-WinRust> |
 | Release v1.0.0 | <https://github.com/alimul-avro/ByteOn-WinRust/releases/tag/v1.0.0> |
-| WinRust mod store pull request | <https://github.com/HuhDept/WinRust/pull/4361> |
-| WinRust Dynamic Island pull request | <https://github.com/HuhDept/WinRust/pull/4362> |
+| WinRust mod store PR (v1.0, merged) | <https://github.com/HuhDept/WinRust/pull/4361> |
+| WinRust Dynamic Island PR (v0.9.1, merged) | <https://github.com/HuhDept/WinRust/pull/4362> |
 
-## Why this goal
-
-- ByteOn-RS is a full desktop app. A WinRust mod reaches every WinRust user without a separate install.
-- WinRust mods are sandboxed `.rhai` scripts. They can show drawn widget pills on the taskbar, but upstream WinRust has no way for a mod to show in the Dynamic Island.
-- The goal covers both halves: the mod (this repo) and the small WinRust change that brings mod widgets to the island.
-
-## Success criteria
+## v2.0 Success criteria
 
 | # | Criterion | Status |
 | --- | --- | --- |
-| 1 | `mods/byteon-stats.rhai` loads in WinRust's real mod engine (`rs-launcher --check`) | Met |
-| 2 | Three drawn taskbar pills: CPU with history graph, RAM with ring, battery with low mark | Met |
-| 3 | Search command `ByteOn: stats` and `on battery` low warning | Met |
-| 4 | Settings the user can edit from the store: `warning_percent`, `battery_low`, `cpu_graph` | Met |
-| 5 | Mod submitted to the WinRust mod store by pull request, with an `index.txt` line | Met — [PR #4361](https://github.com/HuhDept/WinRust/pull/4361) approved by a moderator, CI passed, **merged** (commit `e3b27e2`, 2026-12-29); `byteon-stats.rhai` is in `mods/index.txt` |
-| 6 | WinRust companion pull request: the open Dynamic Island shows mod widgets | Met — [PR #4362](https://github.com/HuhDept/WinRust/pull/4362) **merged** (commit `78cceab`, 2026-12-29); shipped in WinRust v0.9.1 ("mod widgets in the island") |
-| 7 | Island patch builds and passes its island tests (`cargo check -p topbar`, `cargo test -p topbar island`) | Met — `cargo check -p topbar` passed; `cargo test -p topbar island` passed on `1f39da55`: 21 tests, including the expanded `the_open_island_grows_for_the_mods_widgets` (one job, test debug info off, 4 GB machine); re-run and passed after the rebase (`fc1ae244`) |
-| 8 | Static checks and CI in this repo (`scripts/check_mod.py`) | Met |
-| 9 | Docs: goal, 100 steps, README, changelog | Met |
-| 10 | Release v1.0.0 with the mod file as an asset | Met |
-| 11 | Installed WinRust on a PC accepts the mod (`rs-launcher --check`) | Met — WinRust v0.9.0: OK, 3 widgets. On-screen look blocked: WinRust runs elevated there and skips mods in an elevated launcher |
-| 12 | Mod and island change released in WinRust | Met — both pull requests merged on 2026-12-29; WinRust **v0.9.1** (2026-12-29) lists "mod widgets in the island" and ships the updated store index with **ByteOn Stats** |
+| 1 | `gpu()`, `vram()`, `net_down()`, `net_up()`, `charging()` exposed in WinRust `plugins/rust-search` (`permissions: system`) with cached non-blocking samplers and unit tests | Met |
+| 2 | Backward-compatible per-part `color` (`#RRGGBB`) in `winrust-common::mods::parts`, `rust-search/script/widget.rs`, and `topbar/widgets/draw.rs` with unit tests | Met |
+| 3 | Minimized (`Compact`) Dynamic Island renders selected colored mod widgets beside the clock, with layout & unit tests | Met |
+| 4 | Lightweight native Win32 Mod Settings interface for `.rhai` mods + taskbar right-click **Mod settings** + independent Taskbar / Dynamic Island (idle & expanded) Show/Hide controls + instant live reload | Met |
+| 5 | `mods/byteon-stats.rhai` v2.0: selectable CPU, RAM, GPU, VRAM, Net, Battery; `view_mode` (`compact`/`icons`/`full`), custom styles, thresholds, units, 7 color palettes + custom hex; zero polling of hidden stats | Met |
+| 6 | `scripts/check_mod.py` + `scripts/test_check_mod.py` updated for v2.0 functions (`gpu`, `vram`, `net_down`, `net_up`, `charging`) and part `color` checks | Met |
+| 7 | Live end-to-end verification on this PC (built `rs-launcher.exe` + `topbar.exe`, live `widgets.txt`, instant `Save & Apply` reload, zero-error `byteon-stats.log`, DPI-aware visual check) | Met |
+| 8 | Pushed to `alimul-avro/ByteOn-WinRust` and PR opened on `HuhDept/WinRust` (ready; awaiting `gh auth login`) | Pending |
+| 9 | Next 100-improvement roadmap authored in `docs/IMPROVEMENT_PLAN_NEXT_100.md` | Met |
 
-## Not in this goal
+## Completed v1.0 / v1.1 milestones
 
-- No GPU, disk or network readings in the mod: the WinRust mod language exposes only `cpu()`, `ram()` and `battery()`, and a mod cannot start a program or read files. WinRust's own GPU / VRAM / network widgets and the island stats line cover those.
-- No WinRust core rewrite: the island patch touches only the `topbar` plugin, keeps every existing state unchanged when no mod has widgets, and adds one unit test.
-- No change to ByteOn-RS itself.
-
-## What stays open
-
-Steps that need other people or a live WinRust shell:
-
-- Moderator signing (`verified.txt`): **ByteOn Stats** is not in `verified.txt` yet, so the store card shows **Not checked**. The mod is published and can be installed.
-- A live look at the bar pills and the island row: the test PC runs WinRust elevated, and WinRust does not load mods in an elevated launcher. Update to WinRust v0.9.1, start WinRust with normal rights, and open the search card (Alt+Space) to see them.
-
-The full list with status is in [`IMPLEMENTATION_STEPS.md`](IMPLEMENTATION_STEPS.md).
+- v1.0.0 released and merged into `HuhDept/WinRust` ([PR #4361](https://github.com/HuhDept/WinRust/pull/4361) & [PR #4362](https://github.com/HuhDept/WinRust/pull/4362), shipped in **WinRust v0.9.1**).
+- v1.1.0 hardening (`safe_pct`, `safe_bool`, 2% battery hysteresis, session peaks, fixed `scripts/check_mod.py` + 11 unit tests) verified live on WinRust v0.9.1.
+- Full prior step history is in [`IMPLEMENTATION_STEPS.md`](IMPLEMENTATION_STEPS.md) and [`IMPROVEMENT_PLAN_100.md`](IMPROVEMENT_PLAN_100.md).

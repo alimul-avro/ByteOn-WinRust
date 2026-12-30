@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="692" height="366" viewBox="0 0 692 366">
+<rect width="692" height="366" rx="12" fill="#18181B"/>
+<text x="16" y="32" fill="#F4F4F5" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">ByteOn Stats — Built-in Color Palettes (27 + mono + custom)</text>
+<text x="16" y="63" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">traffic</text>
+<rect x="114" y="51" width="16" height="16" rx="4" fill="#30D158"/>
+<rect x="136" y="51" width="16" height="16" rx="4" fill="#FFD60A"/>
+<rect x="158" y="51" width="16" height="16" rx="4" fill="#FF9F0A"/>
+<rect x="180" y="51" width="16" height="16" rx="4" fill="#FF453A"/>
+<rect x="202" y="51" width="16" height="16" rx="4" fill="#38BDF8"/>
+<text x="236" y="63" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">cyber</text>
+<rect x="334" y="51" width="16" height="16" rx="4" fill="#00F5D4"/>
+<rect x="356" y="51" width="16" height="16" rx="4" fill="#00BBF9"/>
+<rect x="378" y="51" width="16" height="16" rx="4" fill="#9B5DE5"/>
+<rect x="400" y="51" width="16" height="16" rx="4" fill="#F15BB5"/>
+<rect x="422" y="51" width="16" height="16" rx="4" fill="#00F5D4"/>
+<text x="456" y="63" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">ocean</text>
+<rect x="554" y="51" width="16" height="16" rx="4" fill="#2EC4B6"/>
+<rect x="576" y="51" width="16" height="16" rx="4" fill="#3A86FF"/>
+<rect x="598" y="51" width="16" height="16" rx="4" fill="#8338EC"/>
+<rect x="620" y="51" width="16" height="16" rx="4" fill="#FF006E"/>
+<rect x="642" y="51" width="16" height="16" rx="4" fill="#38BDF8"/>
+<text x="16" y="97" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">pastel</text>
+<rect x="114" y="85" width="16" height="16" rx="4" fill="#80ED99"/>
+<rect x="136" y="85" width="16" height="16" rx="4" fill="#FFE66D"/>
+<rect x="158" y="85" width="16" height="16" rx="4" fill="#FFAD60"/>
+<rect x="180" y="85" width="16" height="16" rx="4" fill="#FF6B6B"/>
+<rect x="202" y="85" width="16" height="16" rx="4" fill="#72EFDD"/>
+<text x="236" y="97" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">sunset</text>
+<rect x="334" y="85" width="16" height="16" rx="4" fill="#FFD166"/>
+<rect x="356" y="85" width="16" height="16" rx="4" fill="#F78C6B"/>
+<rect x="378" y="85" width="16" height="16" rx="4" fill="#EF476F"/>
+<rect x="400" y="85" width="16" height="16" rx="4" fill="#D90429"/>
+<rect x="422" y="85" width="16" height="16" rx="4" fill="#4CC9F0"/>
+<text x="456" y="97" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">nord</text>
+<rect x="554" y="85" width="16" height="16" rx="4" fill="#A3BE8C"/>
+<rect x="576" y="85" width="16" height="16" rx="4" fill="#EBCB8B"/>
+<rect x="598" y="85" width="16" height="16" rx="4" fill="#D08770"/>
+<rect x="620" y="85" width="16" height="16" rx="4" fill="#BF616A"/>
+<rect x="642" y="85" width="16" height="16" rx="4" fill="#88C0D0"/>
+<text x="16" y="131" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">dracula</text>
+<rect x="114" y="119" width="16" height="16" rx="4" fill="#50FA7B"/>
+<rect x="136" y="119" width="16" height="16" rx="4" fill="#F1FA8C"/>
+<rect x="158" y="119" width="16" height="16" rx="4" fill="#FFB86C"/>
+<rect x="180" y="119" width="16" height="16" rx="4" fill="#FF5555"/>
+<rect x="202" y="119" width="16" height="16" rx="4" fill="#8BE9FD"/>
+<text x="236" y="131" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">catppuccin</text>
+<rect x="334" y="119" width="16" height="16" rx="4" fill="#A6E3A1"/>
+<rect x="356" y="119" width="16" height="16" rx="4" fill="#F9E2AF"/>
+<rect x="378" y="119" width="16" height="16" rx="4" fill="#FAB387"/>
+<rect x="400" y="119" width="16" height="16" rx="4" fill="#F38BA8"/>
+<rect x="422" y="119" width="16" height="16" rx="4" fill="#89DCEB"/>
+<text x="456" y="131" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">solarized</text>
+<rect x="554" y="119" width="16" height="16" rx="4" fill="#859900"/>
+<rect x="576" y="119" width="16" height="16" rx="4" fill="#B58900"/>
+<rect x="598" y="119" width="16" height="16" rx="4" fill="#CB4B16"/>
+<rect x="620" y="119" width="16" height="16" rx="4" fill="#DC322F"/>
+<rect x="642" y="119" width="16" height="16" rx="4" fill="#268BD2"/>
+<text x="16" y="165" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">high_contrast</text>
+<rect x="114" y="153" width="16" height="16" rx="4" fill="#00FF66"/>
+<rect x="136" y="153" width="16" height="16" rx="4" fill="#FFFF00"/>
+<rect x="158" y="153" width="16" height="16" rx="4" fill="#FF8800"/>
+<rect x="180" y="153" width="16" height="16" rx="4" fill="#FF2222"/>
+<rect x="202" y="153" width="16" height="16" rx="4" fill="#00E5FF"/>
+<text x="236" y="165" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">heat</text>
+<rect x="334" y="153" width="16" height="16" rx="4" fill="#3B82F6"/>
+<rect x="356" y="153" width="16" height="16" rx="4" fill="#14B8A6"/>
+<rect x="378" y="153" width="16" height="16" rx="4" fill="#FACC15"/>
+<rect x="400" y="153" width="16" height="16" rx="4" fill="#EF4444"/>
+<rect x="422" y="153" width="16" height="16" rx="4" fill="#38BDF8"/>
+<text x="456" y="165" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">colorblind</text>
+<rect x="554" y="153" width="16" height="16" rx="4" fill="#0072B2"/>
+<rect x="576" y="153" width="16" height="16" rx="4" fill="#56B4E9"/>
+<rect x="598" y="153" width="16" height="16" rx="4" fill="#E69F00"/>
+<rect x="620" y="153" width="16" height="16" rx="4" fill="#D55E00"/>
+<rect x="642" y="153" width="16" height="16" rx="4" fill="#009E73"/>
+<text x="16" y="199" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">emerald</text>
+<rect x="114" y="187" width="16" height="16" rx="4" fill="#10B981"/>
+<rect x="136" y="187" width="16" height="16" rx="4" fill="#34D399"/>
+<rect x="158" y="187" width="16" height="16" rx="4" fill="#FBBF24"/>
+<rect x="180" y="187" width="16" height="16" rx="4" fill="#EF4444"/>
+<rect x="202" y="187" width="16" height="16" rx="4" fill="#2DD4BF"/>
+<text x="236" y="199" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">crimson</text>
+<rect x="334" y="187" width="16" height="16" rx="4" fill="#F4A261"/>
+<rect x="356" y="187" width="16" height="16" rx="4" fill="#E76F51"/>
+<rect x="378" y="187" width="16" height="16" rx="4" fill="#E63946"/>
+<rect x="400" y="187" width="16" height="16" rx="4" fill="#9D0208"/>
+<rect x="422" y="187" width="16" height="16" rx="4" fill="#2A9D8F"/>
+<text x="456" y="199" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">gruvbox</text>
+<rect x="554" y="187" width="16" height="16" rx="4" fill="#B8BB26"/>
+<rect x="576" y="187" width="16" height="16" rx="4" fill="#FABD2F"/>
+<rect x="598" y="187" width="16" height="16" rx="4" fill="#FE8019"/>
+<rect x="620" y="187" width="16" height="16" rx="4" fill="#FB4934"/>
+<rect x="642" y="187" width="16" height="16" rx="4" fill="#83A598"/>
+<text x="16" y="233" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">tokyo_night</text>
+<rect x="114" y="221" width="16" height="16" rx="4" fill="#9ECE6A"/>
+<rect x="136" y="221" width="16" height="16" rx="4" fill="#E0AF68"/>
+<rect x="158" y="221" width="16" height="16" rx="4" fill="#FF9E64"/>
+<rect x="180" y="221" width="16" height="16" rx="4" fill="#F7768E"/>
+<rect x="202" y="221" width="16" height="16" rx="4" fill="#7DCFFF"/>
+<text x="236" y="233" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">rose_pine</text>
+<rect x="334" y="221" width="16" height="16" rx="4" fill="#9CCFD8"/>
+<rect x="356" y="221" width="16" height="16" rx="4" fill="#F6C177"/>
+<rect x="378" y="221" width="16" height="16" rx="4" fill="#EA9A97"/>
+<rect x="400" y="221" width="16" height="16" rx="4" fill="#EB6F92"/>
+<rect x="422" y="221" width="16" height="16" rx="4" fill="#C4A7E7"/>
+<text x="456" y="233" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">monokai</text>
+<rect x="554" y="221" width="16" height="16" rx="4" fill="#A6E22E"/>
+<rect x="576" y="221" width="16" height="16" rx="4" fill="#E6DB74"/>
+<rect x="598" y="221" width="16" height="16" rx="4" fill="#FD971F"/>
+<rect x="620" y="221" width="16" height="16" rx="4" fill="#F92672"/>
+<rect x="642" y="221" width="16" height="16" rx="4" fill="#66D9EF"/>
+<text x="16" y="267" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">one_dark</text>
+<rect x="114" y="255" width="16" height="16" rx="4" fill="#98C379"/>
+<rect x="136" y="255" width="16" height="16" rx="4" fill="#E5C07B"/>
+<rect x="158" y="255" width="16" height="16" rx="4" fill="#D19A66"/>
+<rect x="180" y="255" width="16" height="16" rx="4" fill="#E06C75"/>
+<rect x="202" y="255" width="16" height="16" rx="4" fill="#61AFEF"/>
+<text x="236" y="267" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">everforest</text>
+<rect x="334" y="255" width="16" height="16" rx="4" fill="#A7C080"/>
+<rect x="356" y="255" width="16" height="16" rx="4" fill="#DBBC7F"/>
+<rect x="378" y="255" width="16" height="16" rx="4" fill="#E69875"/>
+<rect x="400" y="255" width="16" height="16" rx="4" fill="#E67E80"/>
+<rect x="422" y="255" width="16" height="16" rx="4" fill="#7FBBB3"/>
+<text x="456" y="267" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">aura</text>
+<rect x="554" y="255" width="16" height="16" rx="4" fill="#61FFCA"/>
+<rect x="576" y="255" width="16" height="16" rx="4" fill="#FFCA85"/>
+<rect x="598" y="255" width="16" height="16" rx="4" fill="#FF8F40"/>
+<rect x="620" y="255" width="16" height="16" rx="4" fill="#FF6767"/>
+<rect x="642" y="255" width="16" height="16" rx="4" fill="#A277FF"/>
+<text x="16" y="301" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">synthwave</text>
+<rect x="114" y="289" width="16" height="16" rx="4" fill="#36F9F6"/>
+<rect x="136" y="289" width="16" height="16" rx="4" fill="#FEDE5D"/>
+<rect x="158" y="289" width="16" height="16" rx="4" fill="#FF8B39"/>
+<rect x="180" y="289" width="16" height="16" rx="4" fill="#FE4450"/>
+<rect x="202" y="289" width="16" height="16" rx="4" fill="#FF7EDB"/>
+<text x="236" y="301" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">kanagawa</text>
+<rect x="334" y="289" width="16" height="16" rx="4" fill="#76946A"/>
+<rect x="356" y="289" width="16" height="16" rx="4" fill="#DCA561"/>
+<rect x="378" y="289" width="16" height="16" rx="4" fill="#FFA066"/>
+<rect x="400" y="289" width="16" height="16" rx="4" fill="#C34043"/>
+<rect x="422" y="289" width="16" height="16" rx="4" fill="#7E9CD8"/>
+<text x="456" y="301" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">nightfox</text>
+<rect x="554" y="289" width="16" height="16" rx="4" fill="#81B29A"/>
+<rect x="576" y="289" width="16" height="16" rx="4" fill="#DBC074"/>
+<rect x="598" y="289" width="16" height="16" rx="4" fill="#F4A261"/>
+<rect x="620" y="289" width="16" height="16" rx="4" fill="#C94F6D"/>
+<rect x="642" y="289" width="16" height="16" rx="4" fill="#719CD6"/>
+<text x="16" y="335" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">ayu</text>
+<rect x="114" y="323" width="16" height="16" rx="4" fill="#7FD962"/>
+<rect x="136" y="323" width="16" height="16" rx="4" fill="#FFB454"/>
+<rect x="158" y="323" width="16" height="16" rx="4" fill="#F29668"/>
+<rect x="180" y="323" width="16" height="16" rx="4" fill="#F07178"/>
+<rect x="202" y="323" width="16" height="16" rx="4" fill="#59C2FF"/>
+<text x="236" y="335" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">horizon</text>
+<rect x="334" y="323" width="16" height="16" rx="4" fill="#27D797"/>
+<rect x="356" y="323" width="16" height="16" rx="4" fill="#FAC29A"/>
+<rect x="378" y="323" width="16" height="16" rx="4" fill="#F09383"/>
+<rect x="400" y="323" width="16" height="16" rx="4" fill="#E95678"/>
+<rect x="422" y="323" width="16" height="16" rx="4" fill="#25B0BC"/>
+<text x="456" y="335" fill="#D4D4D8" font-family="Segoe UI, sans-serif" font-size="12">material</text>
+<rect x="554" y="323" width="16" height="16" rx="4" fill="#C3E88D"/>
+<rect x="576" y="323" width="16" height="16" rx="4" fill="#FFCB6B"/>
+<rect x="598" y="323" width="16" height="16" rx="4" fill="#F78C6C"/>
+<rect x="620" y="323" width="16" height="16" rx="4" fill="#F07178"/>
+<rect x="642" y="323" width="16" height="16" rx="4" fill="#89DDFF"/>
+</svg>

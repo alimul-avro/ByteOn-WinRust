@@ -28,9 +28,9 @@ The mod is a sister project of ByteOn-RS (`D:\Projects\GH2`, v0.3.0). Do not cha
 
 | Step | What | Why it is open |
 | --- | --- | --- |
-| 78 | Look at the island row live on a desktop | Needs a normal-rights WinRust v0.9.1 session |
-| 90 | Moderator signs the mod (`mods/verified.txt`) | Needs a WinRust moderator. ByteOn Stats is not in `verified.txt` yet, so the store card shows **Not checked** |
-| 99 | Install the mod from the WinRust store | Needs a normal-rights WinRust v0.9.1 session |
+| 78 | Look at the island row live on a desktop | Mod is live on WinRust v0.9.1 (`widgets.txt` updating), visual screenshot of open island still pending |
+| 90 | Moderator signs the mod (`mods/verified.txt`) | Needs a WinRust moderator. ByteOn Stats is not in `verified.txt` yet (3 verified entries total), so the store card shows **Not checked** |
+| 99 | Install the mod from the WinRust store | File is installed and running in `%APPDATA%\WinRust\mods`; store-UI click test still optional |
 | 100 | Check the ByteOn pills in the open Dynamic Island on a real desktop | Same as step 78 |
 
 These steps need a person or a desktop. Do not fake them. Do not edit `verified.txt` in `HuhDept/WinRust`: only moderators sign mods.
@@ -49,17 +49,19 @@ Optional follow-ups, only if the user asks:
 - Keep LF line ends in the `.rhai` file and in files under `mods/` in WinRust. `.gitattributes` enforces LF here. CRLF breaks WinRust's `repo_scripts_load` test.
 - WinRust rejects AI credit in PR descriptions and commits. Their CI check `no-claude-credit` blocks "Claude" credits. Commits here use the Freebuff footer, which is allowed.
 
-## Test PC facts (the user's PC, Windows, `D:\Projects\GH2`)
+## Current PC facts (Windows, `D:\Projects\ByteOn-WinRust`, verified 2026-12-30)
 
-- WinRust v0.9.0 is installed at `C:\Program Files\WinRust`. Binaries: `C:\Program Files\rs-search\rs-launcher.exe`, `C:\Program Files\topbar\topbar.exe`.
-- User mods live in `%APPDATA%\WinRust\mods`. A copy of `byteon-stats.rhai` is already there.
-- `rs-launcher.exe --check <file>` runs WinRust's real mod checker. On the installed copy it prints `OK: ByteOn Stats` (3 widgets, 1 command, 1 on, permission `system`). Use this to check edits:
+- **WinRust v0.9.1** is installed (`C:\Program Files\WinRust\version.txt` = `v0.9.1`, `plugins-build.txt` = `stable:v0.9.1`).
+- Binaries: `C:\Program Files\rs-search\rs-launcher.exe`, `C:\Program Files\topbar\topbar.exe`.
+- User mods live in `%APPDATA%\WinRust\mods`. `byteon-stats.rhai` is installed there and actively loaded.
+- **Live check confirmed:** `%LOCALAPPDATA%\WinRust\widgets.txt` updates live every 2 s (graph shifts, `CPU 93%!` warning triggered live, RAM ring and Battery gauge updating), and `%APPDATA%\WinRust\mods\logs\byteon-stats.log` is `0` bytes.
+- `rs-launcher.exe --check <file>` runs WinRust's real mod checker:
   ```powershell
-  & "C:\Program Files\rs-search\rs-launcher.exe" --check "$env:APPDATA\WinRust\mods\byteon-stats.rhai"
+  & "C:\Program Files\rs-search\rs-launcher.exe" --check "D:\Projects\ByteOn-WinRust\mods\byteon-stats.rhai"
   ```
-- **Mods do not load in this session.** All WinRust processes (`rs-launcher`, `topbar`, `rust-explorer`) run elevated (as administrator), and `load_mods` returns early when `proc::elevated()` is true. This is WinRust's design. Do not try to bypass it. Ask the user to start WinRust with normal rights and update to v0.9.1.
-- The Remote Desktop session was disconnected during earlier checks, so screenshots failed (BitBlt handle invalid). Do not retry screenshots blindly; first check if the screen works.
-- `%LOCALAPPDATA%\WinRust\widgets.txt` is a debug drop written by the launcher when mod widgets load. It was never created here because of the elevation skip.
+- Upstream `HuhDept/WinRust` `mods/index.txt` contains `byteon-stats.rhai`; `mods/verified.txt` does **not** yet (3 entries total).
+- Upstream `HuhDept/WinRust` still holds v1.0.0 of `mods/byteon-stats.rhai`; local repo now holds v1.1 hardening edits (safe settings, hysteresis, session peaks).
+- `git`, `gh`, `cargo`, and `rustc` are not on PATH in this environment; `python` (`C:\Python315\python.exe`) is available.
 
 ## Build and check environment
 
@@ -85,14 +87,16 @@ Optional follow-ups, only if the user asks:
 ## File map
 
 ```text
-mods/byteon-stats.rhai         the WinRust mod
-scripts/check_mod.py           static checks (header, limits, sandbox-safe calls)
+mods/byteon-stats.rhai         the WinRust mod (v1.1 hardening in local repo)
+scripts/check_mod.py           static checks (header, permissions, limits, sandbox-safe calls)
+scripts/test_check_mod.py      unit tests for check_mod.py
 docs/GOAL.md                   goal, 12 success criteria, open points
 docs/IMPLEMENTATION_STEPS.md   steps 1-101 with status
+docs/IMPROVEMENT_PLAN_100.md   prioritized 100-improvement implementation plan
 README.md                      user guide
 CHANGELOG.md                   release notes
 NEXT_AGENT_README.md           this file
-.github/workflows/ci.yml       runs scripts/check_mod.py on push and pull request
+.github/workflows/ci.yml       runs check_mod.py and unit tests on push and pull request
 ```
 
 ## First actions for the next agent

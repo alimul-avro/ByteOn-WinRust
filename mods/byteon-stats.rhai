@@ -530,13 +530,13 @@ let prev_charging = -1;
 fn format_charge_msg(b, chg, eta) {
     if chg {
         if b >= 100 {
-            `Charger connected — ${b}% (full)`
+            `Charging ${b}% · Full`
         } else {
-            `Charger connected — ${b}% (charging)`
+            `Charging ${b}%`
         }
     } else {
-        let eta_s = if eta > 0 { ` (ETA ${eta / 60}h ${eta % 60}m)` } else { "" };
-        `Charger disconnected — ${b}%${eta_s}`
+        let eta_s = if eta > 0 { ` · ${eta / 60}h ${eta % 60}m` } else { "" };
+        `On battery ${b}%${eta_s}`
     }
 }
 let gpu_hot_ticks = 0;
@@ -553,7 +553,7 @@ widget "ByteOn CPU" 2.sec {
             cpu_hot_ticks += 2;
             if cpu_hot_ticks >= sustained_sec && !load("cpu_hot_said", false) {
                 save("cpu_hot_said", true);
-                say("ByteOn Stats", `Sustained high CPU: ${c}% for ${sustained_sec}s`);
+                say("ByteOn Stats", `High CPU ${c}% (${sustained_sec}s)`);
             }
         } else {
             cpu_hot_ticks = 0;
@@ -610,7 +610,7 @@ widget "ByteOn GPU" 2.sec {
             gpu_hot_ticks += 2;
             if gpu_hot_ticks >= sustained_sec && !load("gpu_hot_said", false) {
                 save("gpu_hot_said", true);
-                say("ByteOn Stats", `Sustained high GPU: ${g}% for ${sustained_sec}s`);
+                say("ByteOn Stats", `High GPU ${g}% (${sustained_sec}s)`);
             }
         } else {
             gpu_hot_ticks = 0;
@@ -1013,7 +1013,7 @@ on battery(level) {
         if charge_limit > 0 && chg && b >= charge_limit {
             if !load("chg_lim_said", false) {
                 save("chg_lim_said", true);
-                say("ByteOn Stats", `Charge limit reached: ${b}% (unplug to preserve battery health)`);
+                say("ByteOn Stats", `Charge limit ${b}%`);
             }
         } else if !chg || b < charge_limit - 2 {
             save("chg_lim_said", false);
@@ -1021,7 +1021,7 @@ on battery(level) {
         if b <= bat_crit && !chg {
             if !load("crit_said", false) {
                 save("crit_said", true);
-                say("ByteOn Stats", `CRITICAL battery: ${b}% (plug in charger now!)`);
+                say("ByteOn Stats", `Critical battery ${b}%`);
             }
         } else if b > clamp_pct(bat_crit + 2) || chg {
             save("crit_said", false);
@@ -1029,7 +1029,7 @@ on battery(level) {
         if b <= low && !chg {
             if !load("low_said", false) {
                 save("low_said", true);
-                say("ByteOn Stats", `Battery is low: ${b}% (threshold ${low}%)`);
+                say("ByteOn Stats", `Low battery ${b}%`);
             }
         } else if b > low_reset || b == 100 || chg {
             save("low_said", false);

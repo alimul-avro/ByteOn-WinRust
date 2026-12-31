@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.3.0 — 2026-12-31
+
+### Added
+
+- **MacBook-style animated Dynamic Island alerts** (no popup windows): all ByteOn battery, charger plug/unplug, low/critical battery, charge-limit, sustained high CPU/GPU, and fast-download notifications now animate smoothly inside WinRust's Dynamic Island pill with spring physics, semantic Apple-style colors, and a live capsule progress bar (`%LOCALAPPDATA%\WinRust\island-alert.txt` bridge between `rs-launcher` and `topbar`).
+- **Automated Windows x64 release bundles** (`.github/workflows/release.yml`): every `v*` release now automatically builds and attaches `ByteOn-WinRust-vX.Y.Z-win-x64.zip` with `SHA256SUMS.txt` so users running `Update.bat` / `scripts/update.ps1` automatically receive both updated binaries and mod scripts.
+
+### Improved
+
+- **Rate-limit-proof auto-updater** (`scripts/update.ps1`): falls back to direct GitHub release redirect resolution when the unauthenticated GitHub API rate-limits shared IPs, and verifies ZIP SHA-256 checksums before installing.
+- **Crisper Dynamic Island alert text** (`mods/byteon-stats.rhai`): shortened charger, battery, CPU, and GPU alert copy to fit cleanly inside the animated Dynamic Island pill.
+
 ## v2.2.0 — 2026-12-31
 
 ### Added

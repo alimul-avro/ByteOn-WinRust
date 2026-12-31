@@ -20,45 +20,90 @@ $ErrorActionPreference = "Stop"
 
 $ApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
 Write-Host "Checking latest release from $Repo..."
-$Release = Invoke-RestMethod -Uri $ApiUrl -Headers @{ "User-Agent" = "ByteOn-WinRust-Updater" } -TimeoutSec 20
-$Tag = $Release.tag_name
+$Tag = $null
+$Assets = @{}
+
+try {
+    $Release = Invoke-RestMethod -Uri $ApiUrl -Headers @{ "User-Agent" = "ByteOn-WinRust-Updater" } -TimeoutSec 20
+    $Tag = $Release.tag_name
+    foreach ($a in $Release.assets) {
+        $Assets[$a.name] = $a.browser_download_url
+    }
+} catch {
+    # Fallback when GitHub API rate-limits shared IPs: resolve latest tag via releases/latest redirect
+    Write-Host "GitHub API unavailable ($($_.Exception.Message)); resolving latest release via web redirect..."
+    $req = [System.Net.HttpWebRequest]::Create("https://github.com/$Repo/releases/latest")
+    $req.UserAgent = "ByteOn-WinRust-Updater"
+    $req.AllowAutoRedirect = $false
+    $req.Timeout = 20000
+    $resp = $req.GetResponse()
+    try {
+        $loc = $resp.Headers["Location"]
+        if ($loc -match '/releases/tag/([^/?#]+)$') {
+            $Tag = $Matches[1]
+        }
+    } finally {
+        $resp.Close()
+    }
+    if (-not $Tag) { throw "Could not resolve latest release tag for $Repo." }
+    $Base = "https://github.com/$Repo/releases/download/$Tag"
+    $Ver = $Tag.TrimStart('v')
+    $ZipName = "ByteOn-WinRust-v$Ver-win-x64.zip"
+    $Assets["SHA256SUMS.txt"] = "$Base/SHA256SUMS.txt"
+    $Assets["byteon-stats.rhai"] = "$Base/byteon-stats.rhai"
+    $Assets[$ZipName] = "$Base/$ZipName"
+}
 Write-Host "Latest release: $Tag"
 
 $TempDir = Join-Path $env:TEMP ("byteon-update-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
 New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
 
 try {
-    $Assets = @{}
-    foreach ($a in $Release.assets) {
-        $Assets[$a.name] = $a.browser_download_url
-    }
-
     # Fetch SHA256SUMS.txt when present
     $ExpectedHashes = @{}
     if ($Assets.ContainsKey("SHA256SUMS.txt")) {
         $SumsFile = Join-Path $TempDir "SHA256SUMS.txt"
-        Invoke-WebRequest -Uri $Assets["SHA256SUMS.txt"] -OutFile $SumsFile -UseBasicParsing
-        foreach ($line in (Get-Content $SumsFile)) {
-            if ($line -match '^([0-9a-fA-F]{64})\s+(.+)$') {
-                $name = Split-Path -Leaf ($Matches[2].Trim())
-                $ExpectedHashes[$name] = $Matches[1].ToLowerInvariant()
+        try {
+            Invoke-WebRequest -Uri $Assets["SHA256SUMS.txt"] -OutFile $SumsFile -UseBasicParsing
+            foreach ($line in (Get-Content $SumsFile)) {
+                if ($line -match '^([0-9a-fA-F]{64})\s+(.+)$') {
+                    $name = Split-Path -Leaf ($Matches[2].Trim())
+                    $ExpectedHashes[$name] = $Matches[1].ToLowerInvariant()
+                }
             }
+        } catch {
+            Write-Host "Note: SHA256SUMS.txt not found on release $Tag."
         }
     }
 
-    # 1. If a standalone ZIP asset exists and -ModOnly is not set, offer full verified bundle update
-    $ZipAsset = $Release.assets | Where-Object { $_.name -match '^ByteOn-WinRust-v.*-win-x64\.zip$' } | Select-Object -First 1
-    if ((-not $ModOnly) -and $ZipAsset) {
-        $ZipPath = Join-Path $TempDir $ZipAsset.name
-        Write-Host "Downloading $($ZipAsset.name)..."
-        Invoke-WebRequest -Uri $ZipAsset.browser_download_url -OutFile $ZipPath -UseBasicParsing
-        $ExtractDir = Join-Path $TempDir "bundle"
-        Expand-Archive -Path $ZipPath -DestinationPath $ExtractDir -Force
-        $Installer = Join-Path $ExtractDir "Install.ps1"
-        if (-not (Test-Path $Installer)) { throw "Bundle missing Install.ps1" }
-        Write-Host "Running verified bundle installer ($Tag)..."
-        & $Installer
-        return
+    # 1. If a standalone ZIP asset exists and -ModOnly is not set, run full verified bundle update
+    $ZipName = $Assets.Keys | Where-Object { $_ -match '^ByteOn-WinRust-v.*-win-x64\.zip$' } | Select-Object -First 1
+    if ((-not $ModOnly) -and $ZipName) {
+        $ZipPath = Join-Path $TempDir $ZipName
+        $ZipDownloaded = $false
+        try {
+            Write-Host "Downloading $ZipName..."
+            Invoke-WebRequest -Uri $Assets[$ZipName] -OutFile $ZipPath -UseBasicParsing
+            $ZipDownloaded = $true
+        } catch {
+            Write-Host "No standalone ZIP asset on $Tag; falling back to mod-only update."
+        }
+        if ($ZipDownloaded) {
+            if ($ExpectedHashes.ContainsKey($ZipName)) {
+                $ActualZipHash = (Get-FileHash $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+                if ($ActualZipHash -ne $ExpectedHashes[$ZipName]) {
+                    throw "SHA-256 mismatch for $ZipName! Expected $($ExpectedHashes[$ZipName]), got $ActualZipHash."
+                }
+                Write-Host "SHA-256 verified: $ActualZipHash"
+            }
+            $ExtractDir = Join-Path $TempDir "bundle"
+            Expand-Archive -Path $ZipPath -DestinationPath $ExtractDir -Force
+            $Installer = Join-Path $ExtractDir "Install.ps1"
+            if (-not (Test-Path $Installer)) { throw "Bundle missing Install.ps1" }
+            Write-Host "Running verified bundle installer ($Tag)..."
+            & $Installer
+            return
+        }
     }
 
     # 2. Otherwise update byteon-stats.rhai directly (live-reloaded by WinRust immediately)

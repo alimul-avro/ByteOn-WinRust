@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -28,17 +28,61 @@ jobs:
           python scripts/check_links.py
           python -m unittest discover -s scripts -p "test_*.py" -v
 
-      - name: Generate SHA256SUMS.txt
+  release:
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - name: Check out ByteOn-WinRust
+        uses: actions/checkout@v4
+        with:
+          path: ByteOn-WinRust
+
+      - name: Check out WinRust companion branch
+        uses: actions/checkout@v4
+        with:
+          repository: alimul-avro/WinRust
+          ref: byteon-v2-stats-colors-island
+          path: WinRust
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build & package standalone Windows x64 ZIP
+        shell: pwsh
         run: |
-          sha256sum INSTALL.md mods/byteon-stats.rhai scripts/update.ps1 presets/*.ini docs/palettes.svg > SHA256SUMS.txt
+          $ver = $env:GITHUB_REF_NAME.TrimStart('v')
+          .\ByteOn-WinRust\scripts\package_release.ps1 -Version $ver -WinRustRepo (Resolve-Path .\WinRust).Path
+
+      - name: Generate release SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $ver = $env:GITHUB_REF_NAME.TrimStart('v')
+          $files = @(
+            "ByteOn-WinRust\dist\ByteOn-WinRust-v$ver-win-x64.zip",
+            "ByteOn-WinRust\INSTALL.md",
+            "ByteOn-WinRust\mods\byteon-stats.rhai",
+            "ByteOn-WinRust\scripts\update.ps1",
+            "ByteOn-WinRust\presets\gamer.ini",
+            "ByteOn-WinRust\presets\laptop.ini",
+            "ByteOn-WinRust\presets\minimal.ini",
+            "ByteOn-WinRust\docs\palettes.svg"
+          )
+          $lines = foreach ($f in $files) {
+            $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant()
+            $name = Split-Path -Leaf $f
+            "$h  $name"
+          }
+          [System.IO.File]::WriteAllText("SHA256SUMS.txt", (($lines -join "`n") + "`n"), (New-Object System.Text.UTF8Encoding($false)))
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          generate_release_notes: true
           files: |
-            INSTALL.md
-            mods/byteon-stats.rhai
-            scripts/update.ps1
-            presets/*.ini
-            docs/palettes.svg
+            ByteOn-WinRust/dist/ByteOn-WinRust-v*-win-x64.zip
+            ByteOn-WinRust/INSTALL.md
+            ByteOn-WinRust/mods/byteon-stats.rhai
+            ByteOn-WinRust/scripts/update.ps1
+            ByteOn-WinRust/presets/*.ini
+            ByteOn-WinRust/docs/palettes.svg
             SHA256SUMS.txt

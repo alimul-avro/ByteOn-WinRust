@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.4.2 — 2026-12-31
+
+### Fixed
+
+- **Fixed unclickable Update badge in ByteOnStats Settings (`WM_NCHITTEST`)**: `UPDATE_BADGE_R` sits inside the title bar (`y < TITLE_H`), so Windows was treating clicks on `vX.Y.Z → vA.B.C Update ↗` as title-bar drags (`HTCAPTION`) instead of button clicks (`HTCLIENT`). Clicking the Update badge now immediately triggers the updater.
+
 ## v2.4.1 — 2026-12-31
 
 ### Fixed & Added

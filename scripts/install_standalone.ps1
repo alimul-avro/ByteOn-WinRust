@@ -76,12 +76,16 @@ if ($LASTEXITCODE -ne 0) {
     throw "Mod check failed for $ModDst (exit code $LASTEXITCODE): $checkOut"
 }
 
-# Copy presets for reference
+# Copy presets and updater for reference / automatic background updates
 $PresetsSrc = Join-Path $BundleRoot "presets"
 if (Test-Path $PresetsSrc) {
     $PresetsDst = Join-Path $InstallDir "presets"
     New-Item -ItemType Directory -Force -Path $PresetsDst | Out-Null
     Copy-Item (Join-Path $PresetsSrc "*.ini") $PresetsDst -Force
+}
+foreach ($u in @("Update.ps1", "Update.bat")) {
+    $uSrc = Join-Path $BundleRoot $u
+    if (Test-Path $uSrc) { Copy-Item $uSrc (Join-Path $InstallDir $u) -Force }
 }
 
 if ($Preset -ne "") {

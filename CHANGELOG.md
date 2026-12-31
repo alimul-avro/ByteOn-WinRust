@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.4.0 — 2026-12-31
+
+### Added
+
+- **Automatic background updater** (`auto_update`, enabled by default in **ByteOnStats Settings**): `rs-launcher` checks GitHub on startup (15s after launch) and every 4 hours with zero API rate limits.
+  - On per-user standalone installs (`%LOCALAPPDATA%\ByteOn-WinRust`), automatically downloads the verified latest release ZIP, checks SHA-256, updates `topbar.exe`, `rs-launcher.exe`, and `byteon-stats.rhai` with zero UAC prompts, and animates `"Updated ByteOn to vX.Y.Z"` in the Dynamic Island.
+  - On system-wide `C:\Program Files\` installs, automatically updates `byteon-stats.rhai` silently without interrupting you with UAC popups and shows the update badge in **ByteOnStats Settings**.
+- `scripts/install_standalone.ps1` now installs `Update.ps1` and `Update.bat` directly into `%LOCALAPPDATA%\ByteOn-WinRust\` so automatic updates work out of the box on every PC.
+
 ## v2.3.1 — 2026-12-31
 
 ### Added

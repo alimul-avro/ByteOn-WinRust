@@ -1,10 +1,10 @@
 // name: ByteOn Stats
-// version: 2.3.1
+// version: 2.4.0
 // author: alimul-avro
 // description: Customizable coloured CPU, RAM, GPU, VRAM, internet speed & battery pills for taskbar and Dynamic Island
 // permissions: system
 //
-// ByteOn Stats v2.3.1 — WinRust mod edition of ByteOn.
+// ByteOn Stats v2.4.0 — WinRust mod edition of ByteOn.
 // Mod guide: https://github.com/HuhDept/WinRust/blob/main/mods/README.md
 //
 // Settings metadata for WinRust's native Mod Settings UI (also editable directly in byteon-stats.ini):
@@ -64,6 +64,7 @@
 // @setting charge_limit_alert | Charge limit % alert   | int    | 0..100
 // @setting battery_alert    | Battery popup alerts     | bool   |
 // @setting charge_notify    | Charger plug/unplug alert| bool   |
+// @setting auto_update      | Auto-update ByteOn       | bool   |
 // @setting net_high_mbps   | High network speed Mb/s  | int    | 1..10000
 // @setting net_peak_alert_mbps | Net speed alert Mb/s | int    | 0..10000
 // @setting color_low       | Custom low color         | color  |
@@ -471,6 +472,7 @@ let charge_limit = safe_int(setting("charge_limit_alert", 0), 0, 0, 100);
 let low_reset = clamp_pct(low + 2);
 let bat_alert = safe_bool(setting("battery_alert", true), true);
 let charge_notify = safe_bool(setting("charge_notify", true), true);
+let auto_update = safe_bool(setting("auto_update", true), true);
 let net_high = safe_int(setting("net_high_mbps", 50), 50, 1, 10000);
 let net_peak_alert = safe_int(setting("net_peak_alert_mbps", 0), 0, 0, 10000);
 let eco_on_battery = safe_bool(setting("eco_on_battery", false), false);

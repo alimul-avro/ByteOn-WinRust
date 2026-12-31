@@ -12,8 +12,19 @@
 param(
     [string]$Repo = "alimul-avro/ByteOn-WinRust",
     [switch]$ModOnly,
-    [switch]$Force
+    [switch]$Force,
+    [switch]$Silent
 )
+
+function Send-IslandUpdateNotice([string]$Msg) {
+    try {
+        $dir = Join-Path $env:LOCALAPPDATA "WinRust"
+        if (Test-Path $dir) {
+            $seq = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+            [System.IO.File]::WriteAllText((Join-Path $dir "island-alert.txt"), "$seq`tcharging`t34C759`t-1`t3800`t$Msg`n", (New-Object System.Text.UTF8Encoding($false)))
+        }
+    } catch {}
+}
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -102,6 +113,7 @@ try {
             if (-not (Test-Path $Installer)) { throw "Bundle missing Install.ps1" }
             Write-Host "Running verified bundle installer ($Tag)..."
             & $Installer
+            Send-IslandUpdateNotice "Updated ByteOn to $Tag"
             return
         }
     }
@@ -152,6 +164,7 @@ try {
     Write-Host ""
     Write-Host "Updated ByteOn-WinRust mod to $Tag at $ModDst"
     Write-Host "Your existing byteon-stats.ini settings were preserved. WinRust reloads the mod automatically."
+    Send-IslandUpdateNotice "Updated ByteOn to $Tag"
 } finally {
     Remove-Item $TempDir -Recurse -Force -ErrorAction SilentlyContinue
 }

@@ -8,7 +8,7 @@ Run **ByteOn-WinRust** on **any Windows 10/11 (x64) PC** with **zero dependencie
 
 1. **Download the latest release ZIP** from GitHub Releases:
    `https://github.com/alimul-avro/ByteOn-WinRust/releases/latest`
-   Download **`ByteOn-WinRust-v2.1.0-win-x64.zip`**.
+   Download **`ByteOn-WinRust-v2.2.0-win-x64.zip`**.
 2. **Extract the ZIP** to any folder (for example, `Downloads\ByteOn-WinRust`).
 3. **Run the installer**:
    - **Double-click `Install.bat`**, *or*
@@ -77,8 +77,20 @@ Most Windows 10/11 PCs already include it. On a brand-new minimal Windows instal
    ```
 3. Package the shareable ZIP:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\ByteOn-WinRust\scripts\package_release.ps1 -Version 2.1.0 -WinRustRepo .\WinRust
+   powershell -ExecutionPolicy Bypass -File .\ByteOn-WinRust\scripts\package_release.ps1 -Version 2.2.0 -WinRustRepo .\WinRust
    ```
+
+---
+
+## Updating Existing PCs
+
+On any PC that already has ByteOn-WinRust installed, double-click **`Update.bat`** from the bundle or run:
+
+```powershell
+irm https://github.com/alimul-avro/ByteOn-WinRust/releases/latest/download/update.ps1 | iex
+```
+
+The updater downloads the latest GitHub Release, verifies `SHA256SUMS.txt`, validates the mod with `rs-launcher --check`, updates in place, and keeps your `byteon-stats.ini` settings intact.
 
 ---
 

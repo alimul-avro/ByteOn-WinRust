@@ -34,7 +34,9 @@ $Startup = [Environment]::GetFolderPath("Startup")
 foreach ($p in @(
     (Join-Path $Desktop "ByteOn-WinRust.lnk"),
     (Join-Path $Desktop "ByteOnStats Settings.lnk"),
-    (Join-Path $Startup "ByteOn-WinRust.lnk")
+    (Join-Path $Startup "ByteOn-WinRust.lnk"),
+    (Join-Path $Startup "ByteOn-WinRust Topbar.lnk"),
+    (Join-Path $Startup "ByteOn-WinRust Launcher.lnk")
 )) {
     if (Test-Path $p) {
         Remove-Item $p -Force

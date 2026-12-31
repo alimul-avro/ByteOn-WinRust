@@ -26,7 +26,7 @@
 
 This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avro/ByteOn-RS) and [ByteOn](https://github.com/alimul-avro/ByteOn). Everything is lightweight, off-thread sampled, sandboxed in Rhai (`permissions: system`), and customizable through WinRust's native **ByteOnStats-Settings** dialog or `byteon-stats.ini` — with zero background daemon overhead.
 
-> **Zero-dependency standalone install:** Download **`ByteOn-WinRust-v2.1.0-win-x64.zip`** from [Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** — no Rust, Python, Git, or pre-installed WinRust required. See the full **[Independent Install Guide (`INSTALL.md`)](INSTALL.md)**.
+> **Zero-dependency standalone install:** Download **`ByteOn-WinRust-v2.2.0-win-x64.zip`** from [Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** — no Rust, Python, Git, or pre-installed WinRust required. See the full **[Independent Install Guide (`INSTALL.md`)](INSTALL.md)**.
 
 | Resource | Link |
 | --- | --- |
@@ -67,6 +67,7 @@ This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avr
   - `ByteOn: reset net` / `ByteOn: reset peaks` — resets in-memory session network totals or peak highs.
   - Scoped `search q` (`byteon` or `stats`) — returns a one-click copyable summary row and a quick link to Windows Power &amp; battery settings.
 - **Smart alerts &amp; laptop Eco mode**:
+  - Instant **charger connected &amp; disconnected** notifications (`charge_notify`, with live `%` and battery ETA when unplugged).
   - Low (`battery_low`) and critical (`battery_critical`) battery alerts with 2% hysteresis to prevent jitter spam, plus optional `charge_limit_alert` and `eco_on_battery` mode.
   - Sustained high-load alerts (`sustained_warn_sec`), high temperature (`temp_warn_c`), and high power (`power_warn_w`) warnings.
 
@@ -82,7 +83,11 @@ This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avr
 
 ### Option 1 — Standalone Release Bundle (Recommended — Zero Dependencies)
 
-Download **`ByteOn-WinRust-v2.1.0-win-x64.zip`** from [GitHub Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** (no Rust, Python, Git, or Admin rights required).  
+Download **`ByteOn-WinRust-v2.2.0-win-x64.zip`** from [GitHub Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** (no Rust, Python, Git, or Admin rights required).  
+Already installed on a PC? Update to the latest release in one command (SHA-256 verified, keeps your settings):
+```powershell
+irm https://github.com/alimul-avro/ByteOn-WinRust/releases/latest/download/update.ps1 | iex
+```
 Full walkthrough: **[`INSTALL.md`](INSTALL.md)**.
 
 ### Option 2 — WinRust Mod Store (Existing WinRust Users)
@@ -136,7 +141,7 @@ Open the WinRust Mod Store (`mods` in `Alt+Space`) and click the gear icon on **
 | **Layout &amp; Styles** | `view_mode` (`compact`/`icons`/`full`), `compact_labels`, `{cpu,ram,gpu,vram}_style`, `battery_style`, `trend_window` | `graph`, `meter`, `ring`, `battery`, `text`; trend arrows (`2–6`) |
 | **Palettes &amp; Tints** | `palette` (29 themes), `color_smooth`, `custom_palette_csv`, `color_{low,mid,high,crit,net,charge}`, `{cpu,ram,gpu,vram}_tint` | Smooth RGB interpolation or per-stat fixed `#RRGGBB` overrides |
 | **Network** | `net_unit` (`auto`/`MB/s`/`Mb/s`/`KB/s`), `net_min_unit`, `net_hide_idle`, `net_show_zero`, `net_graph`, `net_high_mbps` | Full network speed formatting, graph &amp; idle hiding |
-| **Alerts &amp; Eco** | `low_threshold`, `mid_threshold`, `warning_percent`, `gpu_warn_percent`, `vram_warn_percent`, `sustained_warn_sec`, `temp_warn_c`, `power_warn_w`, `battery_low`, `battery_critical`, `charge_limit_alert`, `battery_alert`, `net_peak_alert_mbps`, `eco_on_battery`, `gpu_idle_hide` | Configurable thresholds, hysteresis alerts &amp; battery eco mode |
+| **Alerts &amp; Eco** | `low_threshold`, `mid_threshold`, `warning_percent`, `gpu_warn_percent`, `vram_warn_percent`, `sustained_warn_sec`, `temp_warn_c`, `power_warn_w`, `battery_low`, `battery_critical`, `charge_limit_alert`, `battery_alert`, `charge_notify`, `net_peak_alert_mbps`, `eco_on_battery`, `gpu_idle_hide` | Configurable thresholds, charger plug/unplug alerts, hysteresis &amp; battery eco mode |
 
 ---
 

@@ -58,11 +58,14 @@ foreach ($rootFile in @("INSTALL.md", "README.md", "LICENSE")) {
 
 Copy-Item (Join-Path $RepoRoot "scripts\install_standalone.ps1") "$Stage\Install.ps1" -Force
 Copy-Item (Join-Path $RepoRoot "scripts\uninstall_standalone.ps1") "$Stage\Uninstall.ps1" -Force
+Copy-Item (Join-Path $RepoRoot "scripts\update.ps1") "$Stage\Update.ps1" -Force
 
 $InstallBat = "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0Install.ps1`" %*`r`npause`r`n"
 $UninstallBat = "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0Uninstall.ps1`" %*`r`npause`r`n"
+$UpdateBat = "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0Update.ps1`" %*`r`npause`r`n"
 [System.IO.File]::WriteAllText("$Stage\Install.bat", $InstallBat, (New-Object System.Text.UTF8Encoding($false)))
 [System.IO.File]::WriteAllText("$Stage\Uninstall.bat", $UninstallBat, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText("$Stage\Update.bat", $UpdateBat, (New-Object System.Text.UTF8Encoding($false)))
 
 # Generate SHA256SUMS.txt for all files inside the bundle
 $sums = Get-ChildItem $Stage -File -Recurse | Sort-Object FullName | ForEach-Object {

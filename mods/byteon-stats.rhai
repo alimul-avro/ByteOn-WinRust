@@ -62,6 +62,7 @@
 // @setting battery_critical | Critical battery % alert | int    | 0..50
 // @setting charge_limit_alert | Charge limit % alert   | int    | 0..100
 // @setting battery_alert    | Battery popup alerts     | bool   |
+// @setting charge_notify    | Charger plug/unplug alert| bool   |
 // @setting net_high_mbps   | High network speed Mb/s  | int    | 1..10000
 // @setting net_peak_alert_mbps | Net speed alert Mb/s | int    | 0..10000
 // @setting color_low       | Custom low color         | color  |
@@ -468,6 +469,7 @@ let bat_crit = safe_int(setting("battery_critical", 5), 5, 0, low);
 let charge_limit = safe_int(setting("charge_limit_alert", 0), 0, 0, 100);
 let low_reset = clamp_pct(low + 2);
 let bat_alert = safe_bool(setting("battery_alert", true), true);
+let charge_notify = safe_bool(setting("charge_notify", true), true);
 let net_high = safe_int(setting("net_high_mbps", 50), 50, 1, 10000);
 let net_peak_alert = safe_int(setting("net_peak_alert_mbps", 0), 0, 0, 10000);
 let eco_on_battery = safe_bool(setting("eco_on_battery", false), false);
@@ -523,6 +525,20 @@ let sum_vram = 0;
 let cnt_vram = 0;
 let net_idle_ticks = 0;
 let cpu_hot_ticks = 0;
+let prev_charging = -1;
+
+fn format_charge_msg(b, chg, eta) {
+    if chg {
+        if b >= 100 {
+            `Charger connected — ${b}% (full)`
+        } else {
+            `Charger connected — ${b}% (charging)`
+        }
+    } else {
+        let eta_s = if eta > 0 { ` (ETA ${eta / 60}h ${eta % 60}m)` } else { "" };
+        `Charger disconnected — ${b}%${eta_s}`
+    }
+}
 let gpu_hot_ticks = 0;
 
 // Pill 1: CPU
@@ -708,12 +724,21 @@ widget "ByteOn Net" 2.sec {
 }
 
 // Pill 6: Battery (hidden when no battery is present)
-widget "ByteOn Battery" 30.sec {
-    if !show_battery { return ""; }
+widget "ByteOn Battery" 2.sec {
+    if !show_battery && !charge_notify { return ""; }
     let b = battery();
     if b < 0 { return ""; }
     let b = clamp_pct(b);
     let chg = charging();
+    if charge_notify {
+        let cur = if chg { 1 } else { 0 };
+        if prev_charging >= 0 && cur != prev_charging {
+            let eta = if chg { 0 } else { battery_eta_mins() };
+            say("ByteOn Stats", format_charge_msg(b, chg, eta));
+        }
+        prev_charging = cur;
+    }
+    if !show_battery { return ""; }
     let col = bat_color(b, chg, low, pal);
     let text = if !chg && b <= low && view_mode == "full" { `${b}% LOW` } else if !chg && b <= low { `${b}!` } else { `${b}%` };
     let parts = [];
@@ -973,10 +998,18 @@ search q {
 
 // Warn once when battery hits low, critical, or charge-limit marks; reset with 2% hysteresis.
 on battery(level) {
-    if !bat_alert { return; }
     if level >= 0 {
         let b = clamp_pct(level);
         let chg = charging();
+        if charge_notify {
+            let cur = if chg { 1 } else { 0 };
+            if prev_charging >= 0 && cur != prev_charging {
+                let eta = if chg { 0 } else { battery_eta_mins() };
+                say("ByteOn Stats", format_charge_msg(b, chg, eta));
+            }
+            prev_charging = cur;
+        }
+        if !bat_alert { return; }
         if charge_limit > 0 && chg && b >= charge_limit {
             if !load("chg_lim_said", false) {
                 save("chg_lim_said", true);

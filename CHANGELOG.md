@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.2.0 — 2026-12-31
+
+### Added
+
+- **Charging connected & disconnected notifications** (`charge_notify`, enabled by default): instant toast notification whenever AC power is plugged in (`Charger connected — XX% (charging)`) or unplugged (`Charger disconnected — XX% (ETA ...)`), with zero false alerts on startup and zero overhead on desktops without a battery.
+- **One-click verified updater** (`scripts/update.ps1`, bundled as `Update.ps1` / `Update.bat` in release ZIPs): downloads the latest GitHub Release, verifies SHA-256 checksums against `SHA256SUMS.txt`, validates with `rs-launcher --check`, and updates cleanly while preserving `byteon-stats.ini`.
+
+### Improved
+
+- **AV-friendly standalone installer** (`scripts/install_standalone.ps1`): removed hidden PowerShell (`-WindowStyle Hidden -ExecutionPolicy Bypass`) persistence and `explorer.exe` proxy launch in favor of direct shortcuts and a transparent `Start-ByteOn.cmd`.
+- **In-place upgrade detection**: automatically detects existing system-wide WinRust installs in `C:\Program Files\` and upgrades them cleanly with `.v091.bak` backups + SHA-256 verification + live post-install health check.
+
 ## Unreleased (v2.0.0) — 2026-12-30
 
 ### Added

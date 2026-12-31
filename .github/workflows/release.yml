@@ -30,12 +30,13 @@ jobs:
 
       - name: Generate SHA256SUMS.txt
         run: |
-          sha256sum mods/byteon-stats.rhai presets/*.ini docs/palettes.svg > SHA256SUMS.txt
+          sha256sum INSTALL.md mods/byteon-stats.rhai presets/*.ini docs/palettes.svg > SHA256SUMS.txt
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            INSTALL.md
             mods/byteon-stats.rhai
             presets/*.ini
             docs/palettes.svg

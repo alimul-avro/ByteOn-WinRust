@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 Thumbs.db
 docs/IMPROVEMENT_PLAN_*.md
+dist/

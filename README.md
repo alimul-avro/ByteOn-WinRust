@@ -26,16 +26,17 @@
 
 This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avro/ByteOn-RS) and [ByteOn](https://github.com/alimul-avro/ByteOn). Everything is lightweight, off-thread sampled, sandboxed in Rhai (`permissions: system`), and customizable through WinRust's native **ByteOnStats-Settings** dialog or `byteon-stats.ini` — with zero background daemon overhead.
 
-> **Requirements:** Windows 10/11 running **WinRust v0.9.1+** (Dynamic Island mod widget support merged upstream in [HuhDept/WinRust#4362](https://github.com/HuhDept/WinRust/pull/4362)).
+> **Zero-dependency standalone install:** Download **`ByteOn-WinRust-v2.1.0-win-x64.zip`** from [Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** — no Rust, Python, Git, or pre-installed WinRust required. See the full **[Independent Install Guide (`INSTALL.md`)](INSTALL.md)**.
 
 | Resource | Link |
 | --- | --- |
+| **Independent Install Guide** | [`INSTALL.md`](INSTALL.md) (standalone ZIP, zero dependencies) |
 | Mod source (`v2.0+`) | [`mods/byteon-stats.rhai`](mods/byteon-stats.rhai) |
 | Ready-to-use presets | [`presets/gamer.ini`](presets/gamer.ini) · [`presets/laptop.ini`](presets/laptop.ini) · [`presets/minimal.ini`](presets/minimal.ini) |
-| Install / uninstall helpers | [`scripts/install.ps1`](scripts/install.ps1) · [`scripts/uninstall.ps1`](scripts/uninstall.ps1) |
+| Install / pack / uninstall helpers | [`scripts/install_standalone.ps1`](scripts/install_standalone.ps1) · [`scripts/package_release.ps1`](scripts/package_release.ps1) · [`scripts/install.ps1`](scripts/install.ps1) · [`scripts/uninstall.ps1`](scripts/uninstall.ps1) |
 | Interactive palette gallery | [`docs/palette-preview.html`](docs/palette-preview.html) · [`docs/palettes.svg`](docs/palettes.svg) |
 | Troubleshooting &amp; security | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) · [`docs/SECURITY.md`](docs/SECURITY.md) · [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
-| Goal, roadmaps &amp; handoff | [`docs/GOAL.md`](docs/GOAL.md) · [`docs/IMPROVEMENT_PLAN_100.md`](docs/IMPROVEMENT_PLAN_100.md) · [`docs/IMPROVEMENT_PLAN_NEXT_100.md`](docs/IMPROVEMENT_PLAN_NEXT_100.md) · [`NEXT_AGENT_README.md`](NEXT_AGENT_README.md) |
+| Goal &amp; handoff | [`docs/GOAL.md`](docs/GOAL.md) · [`NEXT_AGENT_README.md`](NEXT_AGENT_README.md) |
 | Upstream WinRust mod store | [HuhDept/WinRust/mods](https://github.com/HuhDept/WinRust/tree/main/mods) ([Mod guide](https://github.com/HuhDept/WinRust/blob/main/mods/README.md)) |
 
 ---
@@ -79,11 +80,16 @@ This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avr
 
 ## 🚀 Quick Install &amp; Presets
 
-### Option 1 — WinRust Mod Store (recommended)
+### Option 1 — Standalone Release Bundle (Recommended — Zero Dependencies)
+
+Download **`ByteOn-WinRust-v2.1.0-win-x64.zip`** from [GitHub Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** (no Rust, Python, Git, or Admin rights required).  
+Full walkthrough: **[`INSTALL.md`](INSTALL.md)**.
+
+### Option 2 — WinRust Mod Store (Existing WinRust Users)
 
 Open WinRust search (`Alt+Space`), type `mods`, search for **ByteOn Stats**, and click **Install**.
 
-### Option 2 — Local PowerShell install
+### Option 3 — Local PowerShell install (Mod-Only)
 
 ```powershell
 # Install mods/byteon-stats.rhai into %APPDATA%\WinRust\mods
@@ -148,10 +154,14 @@ To bring GPU, VRAM, internet speed, dynamic per-part colours, minimized Dynamic 
 ## 📁 Repository Layout
 
 ```text
+INSTALL.md                          independent zero-dependency install guide
 mods/byteon-stats.rhai              the WinRust mod (v2.0+, 8 pills, 29 palettes)
 presets/{gamer,laptop,minimal}.ini  ready-to-use configuration presets
-scripts/install.ps1                 install mod into %APPDATA%\WinRust\mods
-scripts/uninstall.ps1               clean mod removal helper
+scripts/install_standalone.ps1      standalone per-user installer (bundled as Install.ps1)
+scripts/uninstall_standalone.ps1    standalone uninstaller (bundled as Uninstall.ps1)
+scripts/package_release.ps1         builds shareable ByteOn-WinRust-v*-win-x64.zip
+scripts/install.ps1                 mod-only install into %APPDATA%\WinRust\mods
+scripts/uninstall.ps1               mod-only removal helper
 scripts/check_mod.py                static checks (header, permissions, limits, sandbox-safe calls)
 scripts/test_check_mod.py           unit tests for scripts/check_mod.py (16 tests)
 scripts/check_links.py              verifies all relative Markdown links resolve

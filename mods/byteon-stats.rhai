@@ -1,9 +1,10 @@
 // name: ByteOn Stats
+// version: 2.3.1
 // author: alimul-avro
 // description: Customizable coloured CPU, RAM, GPU, VRAM, internet speed & battery pills for taskbar and Dynamic Island
 // permissions: system
 //
-// ByteOn Stats v2.0 — WinRust mod edition of ByteOn.
+// ByteOn Stats v2.3.1 — WinRust mod edition of ByteOn.
 // Mod guide: https://github.com/HuhDept/WinRust/blob/main/mods/README.md
 //
 // Settings metadata for WinRust's native Mod Settings UI (also editable directly in byteon-stats.ini):

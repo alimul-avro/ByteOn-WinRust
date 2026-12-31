@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.3.1 — 2026-12-31
+
+### Added
+
+- **Version & Live Update Status in ByteOnStats Settings**: shows the current installed version (`v2.3.1`) right in the Settings header bar, checks GitHub in the background for newer releases (`Up to date` or `v2.3.1 → vX.Y.Z Update ↗`), and lets you click the badge to re-check or launch the verified updater.
+
 ## v2.3.0 — 2026-12-31
 
 ### Added

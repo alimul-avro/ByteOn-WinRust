@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.4.1 — 2026-12-31
+
+### Fixed & Added
+
+- **One-click Update button fixed** in **ByteOnStats Settings**: clicking `vX.Y.Z → vA.B.C Update ↗` now refreshes `Update.ps1` directly from `alimul-avro/ByteOn-WinRust`, shows `Updating…` immediately, and runs cleanly on every PC (even without a local repo checkout).
+- **Fixed UAC restart hang** in `scripts/install_standalone.ps1`: restarts `topbar` via Task Scheduler / detached launch so `rs-launcher.exe` always restarts immediately after an in-place `C:\Program Files\` upgrade.
+- **Standalone Mod Store integration**: installing or updating **ByteOn Stats** from the WinRust Mod Store now pulls directly from `alimul-avro/ByteOn-WinRust` and displays a live blue Update button (`↻`) on the ByteOn Stats card whenever a newer release is available.
+- **Manual release publisher** (`scripts/push_release.ps1`): push a new release (`.\scripts\push_release.ps1 -Version X.Y.Z -Message "..."`) so every PC receives the update in both the Mod Store and ByteOnStats Settings.
+- **Updater diagnostics**: `scripts/update.ps1` logs every step to `%LOCALAPPDATA%\ByteOn-WinRust\update.log` and keeps the window open on interactive errors instead of closing silently.
+
 ## v2.4.0 — 2026-12-31
 
 ### Added

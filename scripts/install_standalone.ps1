@@ -131,7 +131,11 @@ function Replace-Bin([string]`$Src, [string]`$Dst, [string]`$Bak) {
 Replace-Bin '$TopbarSrc' '$SysTopbar' 'C:\Program Files\topbar\topbar.v091.bak'
 Replace-Bin '$LauncherSrc' '$SysLauncher' 'C:\Program Files\rs-search\rs-launcher.v091.bak'
 if (-not `$('$NoLaunch' -eq 'True')) {
-    Start-Process -FilePath '$SysTopbar' -WorkingDirectory 'C:\Program Files\topbar'
+    if (Get-ScheduledTask -TaskName 'topbar' -ErrorAction SilentlyContinue) {
+        Start-ScheduledTask -TaskName 'topbar'
+    } else {
+        Start-Process -FilePath 'cmd.exe' -ArgumentList '/c start "" /D "C:\Program Files\topbar" "C:\Program Files\topbar\topbar.exe"' -WindowStyle Hidden
+    }
 }
 "@
     [System.IO.File]::WriteAllText($UpgradeScript, ($UpgradeBody -replace "`r`n", "`n"), (New-Object System.Text.UTF8Encoding($false)))

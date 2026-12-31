@@ -16,12 +16,12 @@ param(
     [switch]$Silent
 )
 
-function Send-IslandUpdateNotice([string]$Msg) {
+function Send-IslandUpdateNotice([string]$Msg, [string]$Icon = "charging", [string]$Accent = "34C759") {
     try {
         $dir = Join-Path $env:LOCALAPPDATA "WinRust"
         if (Test-Path $dir) {
             $seq = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-            [System.IO.File]::WriteAllText((Join-Path $dir "island-alert.txt"), "$seq`tcharging`t34C759`t-1`t3800`t$Msg`n", (New-Object System.Text.UTF8Encoding($false)))
+            [System.IO.File]::WriteAllText((Join-Path $dir "island-alert.txt"), "$seq`t$Icon`t$Accent`t-1`t3800`t$Msg`n", (New-Object System.Text.UTF8Encoding($false)))
         }
     } catch {}
 }
@@ -29,47 +29,53 @@ function Send-IslandUpdateNotice([string]$Msg) {
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$ApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
-Write-Host "Checking latest release from $Repo..."
-$Tag = $null
-$Assets = @{}
-
-try {
-    $Release = Invoke-RestMethod -Uri $ApiUrl -Headers @{ "User-Agent" = "ByteOn-WinRust-Updater" } -TimeoutSec 20
-    $Tag = $Release.tag_name
-    foreach ($a in $Release.assets) {
-        $Assets[$a.name] = $a.browser_download_url
-    }
-} catch {
-    # Fallback when GitHub API rate-limits shared IPs: resolve latest tag via releases/latest redirect
-    Write-Host "GitHub API unavailable ($($_.Exception.Message)); resolving latest release via web redirect..."
-    $req = [System.Net.HttpWebRequest]::Create("https://github.com/$Repo/releases/latest")
-    $req.UserAgent = "ByteOn-WinRust-Updater"
-    $req.AllowAutoRedirect = $false
-    $req.Timeout = 20000
-    $resp = $req.GetResponse()
-    try {
-        $loc = $resp.Headers["Location"]
-        if ($loc -match '/releases/tag/([^/?#]+)$') {
-            $Tag = $Matches[1]
-        }
-    } finally {
-        $resp.Close()
-    }
-    if (-not $Tag) { throw "Could not resolve latest release tag for $Repo." }
-    $Base = "https://github.com/$Repo/releases/download/$Tag"
-    $Ver = $Tag.TrimStart('v')
-    $ZipName = "ByteOn-WinRust-v$Ver-win-x64.zip"
-    $Assets["SHA256SUMS.txt"] = "$Base/SHA256SUMS.txt"
-    $Assets["byteon-stats.rhai"] = "$Base/byteon-stats.rhai"
-    $Assets[$ZipName] = "$Base/$ZipName"
-}
-Write-Host "Latest release: $Tag"
+$InstallBase = Join-Path $env:LOCALAPPDATA "ByteOn-WinRust"
+New-Item -ItemType Directory -Force -Path $InstallBase | Out-Null
+$LogFile = Join-Path $InstallBase "update.log"
+try { Start-Transcript -Path $LogFile -Force | Out-Null } catch {}
 
 $TempDir = Join-Path $env:TEMP ("byteon-update-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
-New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
 
 try {
+    $ApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
+    Write-Host "Checking latest release from $Repo..."
+    $Tag = $null
+    $Assets = @{}
+
+    try {
+        $Release = Invoke-RestMethod -Uri $ApiUrl -Headers @{ "User-Agent" = "ByteOn-WinRust-Updater" } -TimeoutSec 20
+        $Tag = $Release.tag_name
+        foreach ($a in $Release.assets) {
+            $Assets[$a.name] = $a.browser_download_url
+        }
+    } catch {
+        # Fallback when GitHub API rate-limits shared IPs: resolve latest tag via releases/latest redirect
+        Write-Host "GitHub API unavailable ($($_.Exception.Message)); resolving latest release via web redirect..."
+        $req = [System.Net.HttpWebRequest]::Create("https://github.com/$Repo/releases/latest")
+        $req.UserAgent = "ByteOn-WinRust-Updater"
+        $req.AllowAutoRedirect = $false
+        $req.Timeout = 20000
+        $resp = $req.GetResponse()
+        try {
+            $loc = $resp.Headers["Location"]
+            if ($loc -match '/releases/tag/([^/?#]+)$') {
+                $Tag = $Matches[1]
+            }
+        } finally {
+            $resp.Close()
+        }
+        if (-not $Tag) { throw "Could not resolve latest release tag for $Repo." }
+        $Base = "https://github.com/$Repo/releases/download/$Tag"
+        $Ver = $Tag.TrimStart('v')
+        $ZipName = "ByteOn-WinRust-v$Ver-win-x64.zip"
+        $Assets["SHA256SUMS.txt"] = "$Base/SHA256SUMS.txt"
+        $Assets["byteon-stats.rhai"] = "$Base/byteon-stats.rhai"
+        $Assets[$ZipName] = "$Base/$ZipName"
+    }
+    Write-Host "Latest release: $Tag"
+
+    New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
+
     # Fetch SHA256SUMS.txt when present
     $ExpectedHashes = @{}
     if ($Assets.ContainsKey("SHA256SUMS.txt")) {
@@ -143,6 +149,7 @@ try {
         $CurrentHash = (Get-FileHash $ModDst -Algorithm SHA256).Hash.ToLowerInvariant()
         if ($CurrentHash -eq $ActualHash) {
             Write-Host "Already up to date ($Tag, SHA-256 $ActualHash)."
+            Send-IslandUpdateNotice "ByteOn is up to date ($Tag)"
             return
         }
     }
@@ -165,6 +172,16 @@ try {
     Write-Host "Updated ByteOn-WinRust mod to $Tag at $ModDst"
     Write-Host "Your existing byteon-stats.ini settings were preserved. WinRust reloads the mod automatically."
     Send-IslandUpdateNotice "Updated ByteOn to $Tag"
+} catch {
+    Write-Host ""
+    Write-Host ("ERROR: " + $_.Exception.Message) -ForegroundColor Red
+    Write-Host "Full log saved to: $LogFile"
+    Send-IslandUpdateNotice "ByteOn update failed (see update.log)" "warn" "FF453A"
+    if (-not $Silent) {
+        try { Read-Host "Press Enter to close" | Out-Null } catch {}
+    }
+    throw
 } finally {
     Remove-Item $TempDir -Recurse -Force -ErrorAction SilentlyContinue
+    try { Stop-Transcript | Out-Null } catch {}
 }

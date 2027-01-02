@@ -1,0 +1,65 @@
+{
+ "title": "Hardware Monitor Mod for WinRust",
+ "kind": "Colour palettes",
+ "app": "UtilitiesApplication",
+ "os": "Windows",
+ "meet": {
+  "text": "This mod draws ByteOn’s readings directly on WinRust’s taskbar and in its Dynamic Island.",
+  "points": [
+   ["Eight readouts", "CPU, RAM, GPU, VRAM, motherboard, system, network and battery."],
+   ["Heat and power", "Temperature and watts where the PC reports them."],
+   ["Where you want it", "Taskbar, small island and open island, set for each readout."],
+   ["Warns you in time", "Battery, heat and power alerts."],
+   ["Easy on laptops", "An eco mode that saves battery."],
+   ["Ready to use", "Three presets and 29 colour palettes."]
+  ]
+ },
+ "problem": "WinRust replaces the Windows taskbar, so a normal taskbar monitor has nowhere to live.",
+ "answer": "This mod draws ByteOn’s readings directly on WinRust’s taskbar and in its Dynamic Island.",
+ "steps": [
+  {
+   "image": "tour/1.webp",
+   "focus": [50, 50, 1],
+   "title": "Colours that follow the load",
+   "text": "Readings move from green to red as your PC works harder."
+  },
+  {
+   "image": "tour/1.webp",
+   "focus": [20, 40, 1.8],
+   "title": "29 palettes",
+   "text": "From traffic lights to Tokyo Night, including one that is safe for colour-blind users."
+  },
+  {
+   "code": "ByteOn: stats           all sensors, peaks and limits\nByteOn: copy markdown   copy a report\nByteOn: presets         gamer, laptop or minimal\nByteOn: reset net       clear network totals\nByteOn: reset peaks     clear the highest values",
+   "title": "Five search commands",
+   "text": "Type these in WinRust’s search box."
+  }
+ ],
+ "features": [
+  "Eight readouts: CPU, RAM, GPU, VRAM, motherboard, system, network and battery",
+  "Temperature and watts where the PC reports them",
+  "Taskbar, small island and open island, set for each readout",
+  "Battery, heat and power alerts",
+  "Eco mode for laptops",
+  "Three ready-made presets"
+ ],
+ "flow": [
+  "WinRust sensors",
+  "Rhai mod",
+  "Drawn readouts",
+  "Taskbar and island"
+ ],
+ "facts": [
+  ["8", "readouts"],
+  ["29", "palettes"],
+  ["16", "tests"],
+  ["Merged", "in the mod store"]
+ ],
+ "stack": ["Rhai", "Rust"],
+ "install": [
+  "Install WinRust 0.9.1 or later.",
+  "Press Alt+Space, type mods and search for ByteOn Stats.",
+  "Choose Install, then use the gear icon to change the settings."
+ ],
+ "limits": "It needs WinRust. It does not run on the normal Windows taskbar."
+}

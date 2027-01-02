@@ -1,4 +1,6 @@
 {
+  "name": "ByteOn-WinRust",
+  "category": "windows",
   "description": "Eight live hardware readouts for the WinRust taskbar and Dynamic Island, in 29 colour palettes.",
   "tagline": "Live hardware readings inside the WinRust shell.",
   "tags": [
@@ -10,5 +12,11 @@
     "#7a3fd0",
     "#14132b"
   ],
-  "pc": ".github/website/pc.webp"
+  "pc": ".github/website/pc.webp",
+  "links": [
+    [
+      "WinRust mod store",
+      "https://github.com/HuhDept/WinRust/pull/4361"
+    ]
+  ]
 }

@@ -1,28 +1,25 @@
-<h1 align="center">⚡ ByteOn-WinRust</h1>
+<!-- header:start (made from .github/website/card.json, so edit it there) -->
+<p align="center"><a href="https://alimul-avro.github.io/projects/byteon-winrust/"><img src=".github/website/banner.png" width="100%" alt="ByteOn-WinRust: Live hardware readings inside the WinRust shell."></a></p>
+
+<h1 align="center"><img src="https://raw.githubusercontent.com/alimul-avro/ByteOn/HEAD/branding/png/byteon-icon-128.png" height="44" align="top" alt=""> ByteOn-WinRust</h1>
+
+<p align="center"><strong>Live hardware readings inside the WinRust shell.</strong><br>Eight live hardware readouts for the WinRust taskbar and Dynamic Island, in 29 colour palettes.</p>
 
 <p align="center">
-  <strong>Customizable coloured hardware telemetry for the WinRust taskbar and Dynamic Island</strong><br />
-  8 live hardware pills (CPU, RAM, GPU, VRAM, Motherboard, System, Net &amp; Battery) · Temps &amp; Watts · 29 RGB palettes · Native Win32 Mod Settings
+  <a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/alimul-avro/ByteOn-WinRust?style=flat-square&label=version&color=7a3fd0" alt="Latest version"></a>
+  <img src="https://img.shields.io/badge/Windows-14132b?style=flat-square" alt="Windows">
+  <img src="https://img.shields.io/badge/Rhai-14132b?style=flat-square" alt="Rhai">
+  <img src="https://img.shields.io/badge/Rust-14132b?style=flat-square" alt="Rust">
 </p>
 
 <p align="center">
-  <a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest">
-    <img src="https://img.shields.io/github/v/release/alimul-avro/ByteOn-WinRust?style=for-the-badge&amp;color=0ea5e9" alt="Latest Release" />
-  </a>
-  <a href="https://github.com/HuhDept/WinRust/pull/4361">
-    <img src="https://img.shields.io/badge/WinRust%20Mod%20Store-Merged%20%234361-10b981?style=for-the-badge" alt="WinRust Mod Store Merged" />
-  </a>
-  <a href="https://github.com/alimul-avro/ByteOn-WinRust/actions/workflows/ci.yml">
-    <img src="https://github.com/alimul-avro/ByteOn-WinRust/actions/workflows/ci.yml/badge.svg?style=for-the-badge" alt="CI Status" />
-  </a>
-  <img src="https://img.shields.io/badge/Widgets-8%20Hardware%20Pills-818cf8?style=for-the-badge" alt="8 Hardware Pills" />
-  <img src="https://img.shields.io/badge/Palettes-29%20Themes-f59e0b?style=for-the-badge" alt="29 Color Palettes" />
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-1e293b?style=for-the-badge" alt="MIT License" />
-  </a>
+  <a href="https://alimul-avro.github.io/projects/byteon-winrust/"><img src="https://img.shields.io/badge/Take%20the%20tour-7a3fd0?style=for-the-badge" alt="Take the tour"></a>
+  <a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-14132b?style=for-the-badge&logo=windows11&logoColor=white" alt="Download for Windows"></a>
+  <a href="https://github.com/HuhDept/WinRust/pull/4361"><img src="https://img.shields.io/badge/WinRust%20mod%20store-14132b?style=for-the-badge" alt="WinRust mod store"></a>
 </p>
 
----
+<p align="center"><sub><b>8</b> readouts &nbsp;·&nbsp; <b>29</b> palettes &nbsp;·&nbsp; <b>16</b> tests &nbsp;·&nbsp; <b>Merged</b> in the mod store</sub></p>
+<!-- header:end -->
 
 This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avro/ByteOn-RS) and [ByteOn](https://github.com/alimul-avro/ByteOn). Everything is lightweight, off-thread sampled, sandboxed in Rhai (`permissions: system`), and customizable through WinRust's native **ByteOnStats-Settings** dialog or `byteon-stats.ini` — with zero background daemon overhead.
 
@@ -41,17 +38,34 @@ This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avr
 
 ---
 
-<!-- tour:start (made from the release notes and the tour on alimul-avro.github.io, so edit it there) -->
+<!-- tour:start (made from .github/website/tour.json and the release notes, so edit it there) -->
+## Meet ByteOn-WinRust
+
+This mod draws ByteOn’s readings directly on WinRust’s taskbar and in its Dynamic Island.
+
+<table>
+<tr>
+<td width="33%" valign="top"><strong>Eight readouts</strong><br />CPU, RAM, GPU, VRAM, motherboard, system, network and battery.</td>
+<td width="33%" valign="top"><strong>Heat and power</strong><br />Temperature and watts where the PC reports them.</td>
+<td width="33%" valign="top"><strong>Where you want it</strong><br />Taskbar, small island and open island, set for each readout.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><strong>Warns you in time</strong><br />Battery, heat and power alerts.</td>
+<td width="33%" valign="top"><strong>Easy on laptops</strong><br />An eco mode that saves battery.</td>
+<td width="33%" valign="top"><strong>Ready to use</strong><br />Three presets and 29 colour palettes.</td>
+</tr>
+</table>
+
 ## Guided tour
 
-Live hardware readings inside the WinRust shell. **[Take the interactive tour](https://alimul-avro.github.io/projects/byteon-winrust/)**
+**[Take the interactive tour](https://alimul-avro.github.io/projects/byteon-winrust/)**, or see the steps here.
 
 *Pictures: colour palettes.*
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://alimul-avro.github.io/projects/byteon-winrust/"><img src="https://alimul-avro.github.io/home/img/tour/byteon-winrust-1-s.webp" width="100%" alt="ByteOn-WinRust: Colours that follow the load" /></a>
+<a href="https://alimul-avro.github.io/projects/byteon-winrust/"><img src=".github/website/tour/1.webp" width="100%" alt="ByteOn-WinRust: Colours that follow the load" /></a>
 <p><strong>Colours that follow the load.</strong> Readings move from green to red as your PC works harder.<br />
 <strong>29 palettes.</strong> From traffic lights to Tokyo Night, including one that is safe for colour-blind users.</p>
 </td>
@@ -70,7 +84,7 @@ ByteOn: reset peaks     clear the highest values
 ```
 <!-- tour:end -->
 
-## ✨ What it does (v2.0+)
+## What it does (v2.0+)
 
 - **8 selectable hardware pills** (individually toggleable; disabled pills do zero sensor polling):
   - **ByteOn CPU**: live 12-sample history graph (or ring/meter/text) + `%` + optional temperature (`°C`/`°F`), power (`W`), trend arrow (`↗`/`→`/`↘`), and `!` warning.
@@ -102,13 +116,13 @@ ByteOn: reset peaks     clear the highest values
 
 ---
 
-## 🎨 Color Palettes (29 total)
+## Color Palettes (29 total)
 
 ![ByteOn Stats Color Palettes](docs/palettes.svg)
 
 ---
 
-## 🚀 Quick Install &amp; Presets
+## Quick Install &amp; Presets
 
 ### Option 1 — Standalone Release Bundle (Recommended — Zero Dependencies)
 
@@ -144,7 +158,7 @@ Copy-Item .\presets\gamer.ini "$env:APPDATA\WinRust\mods\settings\byteon-stats.i
 
 ---
 
-## 📊 Comparison
+## Comparison
 
 | Feature | ByteOn-WinRust | ByteOn-RS | WinRust built-in |
 | --- | --- | --- | --- |
@@ -157,7 +171,7 @@ Copy-Item .\presets\gamer.ini "$env:APPDATA\WinRust\mods\settings\byteon-stats.i
 
 ---
 
-## ⚙️ Settings Reference
+## Settings Reference
 
 Open the WinRust Mod Store (`mods` in `Alt+Space`) and click the gear icon on **ByteOn Stats**, or edit `%APPDATA%\WinRust\mods\settings\byteon-stats.ini`:
 
@@ -174,7 +188,7 @@ Open the WinRust Mod Store (`mods` in `Alt+Space`) and click the gear icon on **
 
 ---
 
-## 🔧 Companion WinRust Changes (v2.0 PR)
+## Companion WinRust Changes (v2.0 PR)
 
 To bring GPU, VRAM, internet speed, dynamic per-part colours, minimized Dynamic Island mod pills, and the native Mod Settings UI to every WinRust mod:
 
@@ -185,7 +199,7 @@ To bring GPU, VRAM, internet speed, dynamic per-part colours, minimized Dynamic 
 
 ---
 
-## 📁 Repository Layout
+## Repository Layout
 
 ```text
 INSTALL.md                          independent zero-dependency install guide
@@ -211,6 +225,6 @@ docs/IMPROVEMENT_PLAN_*.md          phased 100-improvement roadmaps
 CHANGELOG.md                        release notes
 ```
 
-## 📄 License
+## License
 
 MIT. See [LICENSE](LICENSE). The mod file is contributed to WinRust under its MIT OR Apache-2.0 license.

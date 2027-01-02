@@ -41,6 +41,35 @@ This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avr
 
 ---
 
+<!-- tour:start (made from the release notes and the tour on alimul-avro.github.io, so edit it there) -->
+## Guided tour
+
+Live hardware readings inside the WinRust shell. **[Take the interactive tour](https://alimul-avro.github.io/projects/byteon-winrust/)**
+
+*Pictures: colour palettes.*
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://alimul-avro.github.io/projects/byteon-winrust/"><img src="https://alimul-avro.github.io/home/img/tour/byteon-winrust-1-s.webp" width="100%" alt="ByteOn-WinRust: Colours that follow the load" /></a>
+<p><strong>Colours that follow the load.</strong> Readings move from green to red as your PC works harder.<br />
+<strong>29 palettes.</strong> From traffic lights to Tokyo Night, including one that is safe for colour-blind users.</p>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+**Five search commands.** Type these in WinRust’s search box.
+
+```text
+ByteOn: stats           all sensors, peaks and limits
+ByteOn: copy markdown   copy a report
+ByteOn: presets         gamer, laptop or minimal
+ByteOn: reset net       clear network totals
+ByteOn: reset peaks     clear the highest values
+```
+<!-- tour:end -->
+
 ## ✨ What it does (v2.0+)
 
 - **8 selectable hardware pills** (individually toggleable; disabled pills do zero sensor polling):

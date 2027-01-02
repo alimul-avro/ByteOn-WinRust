@@ -7,15 +7,15 @@
 
 <p align="center">
   <a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/alimul-avro/ByteOn-WinRust?style=flat-square&label=version&color=7a3fd0" alt="Latest version"></a>
-  <img src="https://img.shields.io/badge/Windows-14132b?style=flat-square" alt="Windows">
-  <img src="https://img.shields.io/badge/Rhai-14132b?style=flat-square" alt="Rhai">
-  <img src="https://img.shields.io/badge/Rust-14132b?style=flat-square" alt="Rust">
+  <img src="https://img.shields.io/badge/Windows-57606a?style=flat-square" alt="Windows">
+  <img src="https://img.shields.io/badge/Rhai-57606a?style=flat-square" alt="Rhai">
+  <img src="https://img.shields.io/badge/Rust-57606a?style=flat-square" alt="Rust">
 </p>
 
 <p align="center">
   <a href="https://alimul-avro.github.io/projects/byteon-winrust/"><img src="https://img.shields.io/badge/Take%20the%20tour-7a3fd0?style=for-the-badge" alt="Take the tour"></a>
-  <a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-14132b?style=for-the-badge&logo=windows11&logoColor=white" alt="Download for Windows"></a>
-  <a href="https://github.com/HuhDept/WinRust/pull/4361"><img src="https://img.shields.io/badge/WinRust%20mod%20store-14132b?style=for-the-badge" alt="WinRust mod store"></a>
+  <a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-7a3fd0?style=for-the-badge" alt="Download for Windows"></a>
+  <a href="https://github.com/HuhDept/WinRust/pull/4361"><img src="https://img.shields.io/badge/WinRust%20mod%20store-57606a?style=for-the-badge" alt="WinRust mod store"></a>
 </p>
 
 <p align="center"><sub><b>8</b> readouts &nbsp;·&nbsp; <b>29</b> palettes &nbsp;·&nbsp; <b>16</b> tests &nbsp;·&nbsp; <b>Merged</b> in the mod store</sub></p>

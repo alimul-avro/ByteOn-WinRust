@@ -23,7 +23,7 @@
 
 This is the **WinRust mod** edition of [ByteOn-RS](https://github.com/alimul-avro/ByteOn-RS) and [ByteOn](https://github.com/alimul-avro/ByteOn). Everything is lightweight, off-thread sampled, sandboxed in Rhai (`permissions: system`), and customizable through WinRust's native **ByteOnStats-Settings** dialog or `byteon-stats.ini` — with zero background daemon overhead.
 
-> **Zero-dependency standalone install:** Download **`ByteOn-WinRust-v2.2.0-win-x64.zip`** from [Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** — no Rust, Python, Git, or pre-installed WinRust required. See the full **[Independent Install Guide (`INSTALL.md`)](INSTALL.md)**.
+> **Zero-dependency standalone install:** Download **`ByteOn-WinRust-v2.4.2-win-x64.zip`** from [Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** — no Rust, Python, Git, or pre-installed WinRust required. See the full **[Independent Install Guide (`INSTALL.md`)](INSTALL.md)**.
 
 | Resource | Link |
 | --- | --- |
@@ -126,7 +126,7 @@ ByteOn: reset peaks     clear the highest values
 
 ### Option 1 — Standalone Release Bundle (Recommended — Zero Dependencies)
 
-Download **`ByteOn-WinRust-v2.2.0-win-x64.zip`** from [GitHub Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** (no Rust, Python, Git, or Admin rights required).  
+Download **`ByteOn-WinRust-v2.4.2-win-x64.zip`** from [GitHub Releases](https://github.com/alimul-avro/ByteOn-WinRust/releases/latest), extract it, and double-click **`Install.bat`** (no Rust, Python, Git, or Admin rights required).  
 Already installed on a PC? Update to the latest release in one command (SHA-256 verified, keeps your settings):
 ```powershell
 irm https://github.com/alimul-avro/ByteOn-WinRust/releases/latest/download/update.ps1 | iex

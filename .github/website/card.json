@@ -1,0 +1,14 @@
+{
+  "description": "Eight live hardware readouts for the WinRust taskbar and Dynamic Island, in 29 colour palettes.",
+  "tagline": "Live hardware readings inside the WinRust shell.",
+  "tags": [
+    "Rhai",
+    "Rust"
+  ],
+  "logo": "https://raw.githubusercontent.com/alimul-avro/ByteOn/HEAD/branding/png/byteon-icon-128.png",
+  "colors": [
+    "#7a3fd0",
+    "#14132b"
+  ],
+  "pc": ".github/website/pc.webp"
+}

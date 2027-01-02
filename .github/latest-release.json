@@ -1,0 +1,52 @@
+{
+ "tag": "v2.4.2",
+ "day": "2026-12-31T12:36:41Z",
+ "notes": [],
+ "files": [
+  {
+   "name": "byteon-stats.rhai",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/byteon-stats.rhai",
+   "size": 43584
+  },
+  {
+   "name": "ByteOn-WinRust-v2.4.2-win-x64.zip",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/ByteOn-WinRust-v2.4.2-win-x64.zip",
+   "size": 9204668
+  },
+  {
+   "name": "gamer.ini",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/gamer.ini",
+   "size": 484
+  },
+  {
+   "name": "INSTALL.md",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/INSTALL.md",
+   "size": 6152
+  },
+  {
+   "name": "laptop.ini",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/laptop.ini",
+   "size": 416
+  },
+  {
+   "name": "minimal.ini",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/minimal.ini",
+   "size": 405
+  },
+  {
+   "name": "palettes.svg",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/palettes.svg",
+   "size": 12523
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/SHA256SUMS.txt",
+   "size": 648
+  },
+  {
+   "name": "update.ps1",
+   "url": "https://github.com/alimul-avro/ByteOn-WinRust/releases/download/v2.4.2/update.ps1",
+   "size": 8386
+  }
+ ]
+}
